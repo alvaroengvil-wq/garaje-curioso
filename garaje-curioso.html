@@ -20,4 +20,30 @@ select{padding:10px;border-radius:8px;width:100%;margin-top:8px}
 <body>
 <h1>🚗 GARAJE CURIOSO</h1>
 <p>Tu directora para YouTube - Ella lo hace TODO</p>
-<input id="coche" placeholder
+<input id="coche" placeholder="Escribe un coche: Seat Ibiza, Golf GTI...">
+<br><button onclick="generar()">✨ DAME 10 IDEAS</button>
+<div id="lista"></div>
+<h2>📅 PROGRAMADOS</h2>
+<div id="programados"><p>Todavia no has aprobado ninguno.</p></div>
+<script>
+let aprobados=[];
+function generar(){
+let c=document.getElementById('coche').value.trim()||"ese coche";
+let ideas=[
+`5 curiosidades que NADIE sabe del ${c}`,
+`El ${c} VS su rival: ¿Quien gana?`,
+`La historia del ${c} en 60 segundos`,
+`El sonido del ${c} te va a dejar loco`,
+`¿Por que todo el mundo quiere un ${c}?`,
+`El ${c} mas rapido y caro del mundo`,
+`3 errores que la gente comete con el ${c}`,
+`¿Vale la pena comprar un ${c} en 2026?`,
+`El ${c} por dentro: secretos ocultos`,
+`Si el ${c} hablara, esto te diria`
+];
+let html="";
+ideas.forEach((t,i)=>{
+let foto="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80";
+let video="https://cdn.coverr.co/videos/coverr-driving-a-car-on-a-road-1584/1080p.mp4";
+let guion=`Hola familia de Garaje Curioso. Hoy hablamos del ${c}. ${t}. ¿Sabias que este coche tiene una historia increible? Quedate hasta el final porque el dato numero 3 te va a flipar. Dale like y suscribete.`;
+html+=`<div class="card" id="card${i}"><img src="${foto}"><h3>${i+1}. ${t}</h3><p><b>Guion con voz IA:</b> ${guion}</p><video controls poster="${foto}"><source src="${video}" type="video/mp4"></video><p>🎬 Video: Fotos + trozo de video real + voz</p><button onclick="hablar('${guion.replace(/'/g,"")}')">🔊 ESCUCHAR VOZ IA</button><button class="btn2" onclick="aprobar(${i},'${t}')">
