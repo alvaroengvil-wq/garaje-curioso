@@ -1,683 +1,1340 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Garaje Curioso</title>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, Arial;
-      background: #07070c;
-      color: #fff;
-      overflow-x: hidden;
-      padding-bottom: 90px;
-    }
-
-    .blob {
-      position: fixed;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .5;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .b1 {
-      background: #facc15;
-      top: -80px;
-      left: -80px;
-    }
-
-    .b2 {
-      background: #ff2d55;
-      top: 350px;
-      right: -100px;
-    }
-
-    .b3 {
-      background: #7c3aed;
-      bottom: -100px;
-      left: 100px;
-    }
-
-    header {
-      position: relative;
-      z-index: 1;
-      padding: 22px 16px 10px;
-      text-align: center;
-    }
-
-    header .hero {
-      font-size: 52px;
-    }
-
-    header h1 {
-      font-size: 38px;
-      letter-spacing: -1.5px;
-      line-height: .95;
-      margin-top: 6px;
-    }
-
-    header h1 span {
-      background: linear-gradient(90deg, #facc15, #ff2d55, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header p {
-      color: #a1a1aa;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      gap: 8px;
-      padding: 12px 16px;
-      background: rgba(5, 5, 8, .88);
-      backdrop-filter: blur(15px);
-    }
-
-    nav button {
-      flex: 1;
-      padding: 12px 6px;
-      border: none;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, .1);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    nav button.act {
-      background: #fff;
-      color: #111;
-    }
-
-    section {
-      display: none;
-      padding: 0 16px;
-      position: relative;
-      z-index: 1;
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    section.act {
-      display: block;
-    }
-
-    .statgrid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat {
-      background: rgba(255, 255, 255, .08);
-      backdrop-filter: blur(15px);
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 20px;
-      padding: 15px;
-      text-align: center;
-    }
-
-    .stat b {
-      font-size: 22px;
-      color: #facc15;
-      display: block;
-    }
-
-    .stat span {
-      font-size: 11px;
-      color: #a1a1aa;
-    }
-
-    .box {
-      background: rgba(255, 255, 255, .08);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 24px;
-      padding: 18px;
-      margin: 14px 0;
-      color: #fff;
-    }
-
-    .box h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-    }
-
-    .box p {
-      color: #c8c8d0;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      padding: 15px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, .2);
-      background: rgba(0, 0, 0, .45);
-      color: #fff;
-      font-size: 15px;
-      margin-top: 8px;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 90px;
-    }
-
-    select option {
-      color: #111;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .chip {
-      background: rgba(255, 255, 255, .12);
-      border: 1px solid rgba(255, 255, 255, .2);
-      color: #fff;
-      padding: 9px 13px;
-      border-radius: 99px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .btn {
-      width: 100%;
-      background: #fff;
-      color: #111;
-      border: none;
-      padding: 16px;
-      border-radius: 15px;
-      font-size: 16px;
-      font-weight: 900;
-      margin-top: 12px;
-      cursor: pointer;
-    }
-
-    .btn-y {
-      background: linear-gradient(90deg, #facc15, #ff2d55);
-      color: #fff;
-    }
-
-    .btn-g {
-      background: #22c55e;
-      color: white;
-    }
-
-    .btn-copy {
-      background: rgba(255, 255, 255, .1);
-      border: 1px solid rgba(255, 255, 255, .2);
-      color: #fff;
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 800;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .btn-juntos {
-      background: linear-gradient(90deg, #facc15, #ff2d55);
-      color: #fff;
-      border: none;
-      width: 100%;
-      padding: 16px;
-      border-radius: 14px;
-      font-weight: 900;
-      font-size: 15px;
-      margin-top: 12px;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 45, 85, .35);
-    }
-
-    .btn-stop {
-      background: #111;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, .3);
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 800;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-
-    .card {
-      background: #121218;
-      border: 1px solid rgba(255, 255, 255, .12);
-      border-radius: 28px;
-      margin: 20px 0;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, .6);
-    }
-
-    .card-top {
-      position: relative;
-      height: 220px;
-      overflow: hidden;
-    }
-
-    .card-top img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-top::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.1) 55%, rgba(0,0,0,.2) 100%);
-    }
-
-    .card-top-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 2;
-      padding: 16px;
-    }
-
-    .badge {
-      display: inline-flex;
-      gap: 6px;
-      background: #facc15;
-      color: #111;
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .badge2 {
-      background: rgba(255, 255, 255, .2);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, .3);
-    }
-
-    .card-top-content h3 {
-      font-size: 21px;
-      line-height: 1.15;
-      margin-top: 10px;
-      color: #fff;
-    }
-
-    .card-body {
-      padding: 16px;
-    }
-
-    .pills {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pills span {
-      flex: 1;
-      text-align: center;
-      background: #1e1e28;
-      border: 1px solid rgba(255, 255, 255, .1);
-      padding: 9px 6px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #d4d4d8;
-    }
-
-    .pills span b {
-      color: #facc15;
-      display: block;
-      font-size: 13px;
-    }
-
-    .guion {
-      background: #1a1a24;
-      border: 1px solid rgba(255, 255, 255, .1);
-      border-radius: 16px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #d4d4d8;
-      margin-top: 4px;
-    }
-
-    .guion b {
-      color: #fff;
-    }
-
-    .thumb {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      margin-top: 14px;
-      border: 1px solid rgba(255, 255, 255, .15);
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .thumb div {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      background: linear-gradient(90deg, #facc15, #ff2d55);
-      color: #fff;
-      font-weight: 900;
-      padding: 11px;
-      border-radius: 12px;
-      text-align: center;
-      font-size: 18px;
-    }
-
-    .video-box {
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, .12);
-      border-radius: 18px;
-      padding: 12px;
-      margin-top: 14px;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 200px;
-      border: none;
-      border-radius: 12px;
-      background: #000;
-    }
-
-    .video-box a {
-      color: #facc15;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .fila {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .fila button {
-      flex: 1;
-      padding: 13px 6px;
-      border: none;
-      border-radius: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .btn-voz {
-      background: #facc15;
-      color: #111;
-    }
-
-    .btn-ok {
-      background: #22c55e;
-      color: white;
-    }
-
-    .btn-no {
-      background: rgba(255, 255, 255, .12);
-      color: #fff;
-      flex: 0 0 52px;
-    }
-
-    .voice-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .voice-box button {
-      flex: 1;
-      padding: 11px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .v1 {
-      background: #fff;
-      color: #111;
-    }
-
-    .v2 {
-      background: #facc15;
-      color: #111;
-    }
-
-    .v3 {
-      background: #7c3aed;
-      color: #fff;
-    }
-
-    .prog {
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(255, 255, 255, .15);
-      border-radius: 16px;
-      padding: 14px;
-      margin: 10px 0;
-      color: #fff;
-    }
-
-    small {
-      color: #a1a1aa;
-    }
-
-    .kpi {
-      color: #facc15;
-    }
-
-    label {
-      font-weight: 800;
-      font-size: 12px;
-      color: #a1a1aa;
-    }
-
-    .aprobado {
-      outline: 3px solid #22c55e;
-    }
-
-    .video-main {
-      background: #000;
-      border-radius: 20px;
-      overflow: hidden;
-      margin-top: 12px;
-      border: 1px solid rgba(255, 255, 255, .15);
-    }
-
-    .video-main iframe {
-      width: 100%;
-      height: 220px;
-      border: none;
-      display: block;
-    }
-
-    .juntos-on {
-      outline: 3px solid #facc15;
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+@GarajeCurioso
+</title>
+<style>
+* {
+box-sizing: border-box;
+}
+body {
+background: #0b0b0f;
+color: #fff;
+font-family: Arial, sans-serif;
+margin: 0;
+padding-bottom: 90px;
+}
+a {
+text-decoration: none;
+}
+.hero {
+position: relative;
+width: 100%;
+height: 300px;
+overflow: hidden;
+background: #000;
+}
+.hero img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 300px;
+object-fit: cover;
+opacity: 0;
+transition: 1s;
+}
+.hero img.active {
+opacity: 1;
+}
+.heroOverlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.78));
+z-index: 2;
+}
+.heroContent {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 5;
+padding: 15px;
+text-align: center;
+}
+.heroContent .coche {
+font-size: 52px;
+line-height: 1;
+}
+.heroContent h1 {
+margin: 5px 0 0 0;
+font-size: 38px;
+line-height: 1;
+letter-spacing: -1px;
+text-shadow: 0 4px 20px #000;
+}
+.heroContent h1 span {
+color: #FFD700;
+}
+.heroContent .sub {
+margin-top: 8px;
+background: rgba(0,0,0,.65);
+padding: 7px 14px;
+border-radius: 20px;
+font-size: 13px;
+}
+.heroContent .yt {
+margin-top: 8px;
+background: #FFD700;
+color: #000;
+padding: 6px 14px;
+border-radius: 20px;
+font-weight: bold;
+font-size: 13px;
+}
+.heroDots {
+position: absolute;
+bottom: 12px;
+left: 0;
+right: 0;
+z-index: 6;
+}
+.dot {
+display: inline-block;
+width: 9px;
+height: 9px;
+background: #888;
+border-radius: 50%;
+margin: 2px;
+}
+.dot.on {
+background: #FFD700;
+width: 18px;
+border-radius: 10px;
+}
+.nav {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: #14141c;
+display: flex;
+justify-content: space-around;
+padding: 10px 2px 14px 2px;
+z-index: 100;
+border-top: 1px solid #333;
+}
+.nav button {
+background: none;
+border: none;
+color: #aaa;
+font-size: 11px;
+cursor: pointer;
+width: 16%;
+padding: 5px 1px;
+}
+.nav button.active {
+color: #FFD700;
+}
+.nav button b {
+display: block;
+font-size: 19px;
+}
+.pagina {
+display: none;
+padding: 12px;
+}
+.pagina.active {
+display: block;
+}
+.seccionesBar {
+display: flex;
+overflow-x: auto;
+gap: 8px;
+padding: 8px 0;
+white-space: nowrap;
+}
+.seccionBtn {
+background: #222;
+color: #fff;
+border: 2px solid #333;
+padding: 10px 16px;
+border-radius: 25px;
+font-weight: bold;
+font-size: 13px;
+cursor: pointer;
+width: auto;
+flex-shrink: 0;
+}
+.seccionBtn.active {
+background: #FFD700;
+color: #000;
+border-color: #FFD700;
+}
+.seccionInfo {
+background: #1a1a1a;
+padding: 13px;
+border-radius: 12px;
+text-align: left;
+}
+.seccionInfo h3 {
+margin: 0;
+color: #FFD700;
+}
+.seccionInfo p {
+margin: 6px 0 0 0;
+color: #ccc;
+font-size: 13px;
+}
+.destacado {
+background: #1a1a1a;
+padding: 14px;
+border-radius: 18px;
+margin: 14px 0;
+text-align: left;
+}
+.destacado h2 {
+margin: 0;
+font-size: 18px;
+}
+.destacado iframe {
+width: 100%;
+height: 230px;
+border: none;
+border-radius: 12px;
+margin-top: 10px;
+background: #000;
+}
+.destacado p {
+color: #aaa;
+font-size: 13px;
+margin: 8px 0 0 0;
+}
+.nuevoHoy {
+background: #111;
+padding: 14px;
+border-radius: 15px;
+text-align: left;
+border: 2px solid #FFD700;
+margin-top: 14px;
+}
+.titular {
+background: #222;
+padding: 12px;
+margin: 10px 0;
+border-radius: 12px;
+cursor: pointer;
+border-left: 4px solid #FFD700;
+display: flex;
+gap: 10px;
+align-items: center;
+}
+.titular img {
+width: 70px;
+height: 70px;
+object-fit: cover;
+border-radius: 10px;
+flex-shrink: 0;
+}
+.titular b {
+font-size: 14px;
+}
+.titular span {
+color: #FFD700;
+font-size: 11px;
+}
+.titular p {
+margin: 4px 0 0 0;
+color: #aaa;
+font-size: 12px;
+}
+input,
+select,
+textarea {
+padding: 12px;
+width: 92%;
+max-width: 430px;
+margin: 7px;
+border-radius: 10px;
+border: none;
+font-size: 16px;
+font-family: Arial;
+}
+textarea {
+height: 80px;
+}
+button.btn {
+background: #FFD700;
+color: #000;
+padding: 13px;
+border: none;
+border-radius: 12px;
+font-weight: bold;
+font-size: 15px;
+width: 92%;
+max-width: 430px;
+margin: 5px;
+cursor: pointer;
+}
+button.btn2 {
+background: #7c5cff;
+color: #fff;
+padding: 13px;
+border: none;
+border-radius: 12px;
+font-weight: bold;
+font-size: 15px;
+width: 92%;
+max-width: 430px;
+margin: 5px;
+cursor: pointer;
+}
+.chip {
+background: #222;
+color: #FFD700;
+border: 1px solid #FFD700;
+padding: 8px 13px;
+border-radius: 20px;
+width: auto;
+font-size: 13px;
+margin: 3px;
+}
+.chip.active {
+background: #FFD700;
+color: #000;
+}
+.chip.new {
+background: #FFD700;
+color: #000;
+border: 2px dashed #000;
+}
+.sect {
+background: #1a1a1a;
+margin: 12px 0;
+padding: 12px;
+border-radius: 15px;
+}
+.card {
+background: #222;
+padding: 14px;
+margin: 12px auto;
+border-radius: 14px;
+max-width: 540px;
+text-align: left;
+border-left: 4px solid #FFD700;
+cursor: pointer;
+}
+.card.selected {
+background: #FFD700;
+color: #000;
+}
+.elegida {
+background: #fff;
+color: #000;
+padding: 16px;
+border-radius: 15px;
+max-width: 560px;
+margin: 15px auto;
+text-align: left;
+}
+.elegida button {
+background: #000;
+color: #FFD700;
+}
+.ytbox {
+background: #f5f5f5;
+color: #000;
+padding: 12px;
+border-radius: 10px;
+margin-top: 10px;
+text-align: left;
+white-space: pre-wrap;
+font-size: 14px;
+line-height: 1.5;
+}
+.newsDetail {
+background: #1e1e1e;
+padding: 15px;
+border-radius: 15px;
+max-width: 540px;
+margin: 15px auto;
+text-align: left;
+}
+.newsDetail img {
+width: 100%;
+border-radius: 12px;
+}
+.badge {
+background: #FFD700;
+color: #000;
+font-size: 11px;
+padding: 2px 7px;
+border-radius: 10px;
+}
+.copybtn {
+background: #FFD700;
+color: #000;
+width: auto;
+padding: 8px 12px;
+font-size: 13px;
+border: none;
+border-radius: 10px;
+font-weight: bold;
+cursor: pointer;
+}
+.stories {
+display: flex;
+gap: 10px;
+overflow-x: auto;
+padding: 10px 0;
+}
+.story {
+flex-shrink: 0;
+text-align: center;
+cursor: pointer;
+background: none;
+border: none;
+color: #fff;
+width: 70px;
+}
+.story .circulo {
+width: 62px;
+height: 62px;
+border-radius: 50%;
+border: 3px solid #FFD700;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 28px;
+background: #222;
+margin: auto;
+}
+.story span {
+font-size: 11px;
+display: block;
+margin-top: 4px;
+}
+.calGrid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 6px;
+margin-top: 10px;
+}
+.calDia {
+background: #222;
+padding: 10px 2px;
+border-radius: 10px;
+cursor: pointer;
+font-size: 13px;
+border: 2px solid transparent;
+}
+.calDia.hoy {
+background: #FFD700;
+color: #000;
+font-weight: bold;
+border-color: #fff;
+}
+.calDia.tiene {
+border-color: #FFD700;
+}
+.calDia.active {
+background: #fff;
+color: #000;
+}
+.eventoDia {
+background: #222;
+padding: 12px;
+border-radius: 12px;
+margin: 10px 0;
+text-align: left;
+border-left: 4px solid #FFD700;
+cursor: pointer;
+}
+.bancoCard {
+background: #222;
+padding: 13px;
+border-radius: 14px;
+margin: 10px 0;
+text-align: left;
+}
+.bancoCard b {
+color: #FFD700;
+}
+.iaBox {
+background: #1d1a2e;
+padding: 14px;
+border-radius: 15px;
+margin: 12px 0;
+text-align: left;
+border: 2px solid #7c5cff;
+}
+.iaBox h3 {
+margin: 0;
+color: #c9b8ff;
+}
+.score {
+font-size: 42px;
+font-weight: bold;
+color: #FFD700;
+text-align: center;
+margin: 10px 0;
+}
+.barra {
+background: #333;
+height: 12px;
+border-radius: 10px;
+overflow: hidden;
+}
+.barra div {
+background: #FFD700;
+height: 12px;
+}
+.nada {
+background: #222;
+padding: 18px;
+border-radius: 14px;
+margin: 12px 0;
+color: #aaa;
+}
+.guia {
+background: #111;
+padding: 14px;
+border-radius: 14px;
+margin: 12px 0;
+text-align: left;
+border: 1px solid #333;
+}
+.guia h3 {
+margin: 0;
+color: #FFD700;
+}
+.guia p {
+color: #ccc;
+font-size: 13px;
+line-height: 1.6;
+}
+</style>
 </head>
 <body>
 
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
+<div class="hero">
+<div id="heroImgs"></div>
+<div class="heroOverlay"></div>
+<div class="heroContent">
+<div class="coche">
+🚗💨
+</div>
+<h1>
+GARAJE
+<span>
+CURIOSO
+</span>
+</h1>
+<div class="sub">
+Vídeo JUNTOS • Guion PRO + humor • Voz hombre real
+</div>
+<a href="https://www.youtube.com/@GarajeCurioso" target="_blank">
+<div class="yt">
+@GarajeCurioso • ▶️ Ir a YouTube
+</div>
+</a>
+<div class="sub" id="heroTit">
+🔥 Lo nuevo de hoy
+</div>
+</div>
+<div class="heroDots" id="heroDots"></div>
+</div>
 
-  <header>
-    <div class="hero">🚗💨</div>
-    <h1>
-      GARAJE
-      <span>CURIOSO</span>
-    </h1>
-    <p>
-      Voz + Vídeo JUNTOS • Guion PRO + humor • Voz hombre real
-    </p>
-  </header>
+<!-- INICIO -->
+<div class="pagina active" id="pagInicio">
+<h3 style="text-align:left;margin:10px 0 0 0">
+📂 Secciones
+</h3>
+<p style="text-align:left;color:#aaa;font-size:12px;margin:4px 0">
+Toca una sección y se abre abajo
+</p>
+<div class="seccionesBar">
+<button class="seccionBtn active" onclick="cambiarSeccion('Todo',this)">
+🏠 Todo
+</button>
+<button class="seccionBtn" onclick="cambiarSeccion('F1',this)">
+🏎️ F1
+</button>
+<button class="seccionBtn" onclick="cambiarSeccion('MotoGP',this)">
+🏍️ MotoGP
+</button>
+<button class="seccionBtn" onclick="cambiarSeccion('Coches',this)">
+🚗 Coches
+</button>
+<button class="seccionBtn" onclick="cambiarSeccion('Circuitos',this)">
+🏁 Circuitos
+</button>
+<button class="seccionBtn" onclick="cambiarSeccion('Fichajes',this)">
+🆕 Fichajes
+</button>
+</div>
+<div class="seccionInfo" id="seccionInfo"></div>
+<div class="destacado">
+<h2>
+🎬 VIDEO DESTACADO
+</h2>
+<p>
+El video de hoy en @GarajeCurioso
+</p>
+<iframe
+src="https://www.youtube.com/embed/1q0k8Z5X8Vw"
+allowfullscreen
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+></iframe>
+<p>
+👆 Dale al play para verlo.
+</p>
+<button class="btn" onclick="window.open('https://www.youtube.com/@GarajeCurioso','_blank')">
+▶️ VER EN YOUTUBE - @GarajeCurioso
+</button>
+</div>
+<div class="guia">
+<h3>
+📖 Cómo usar esta app
+</h3>
+<p>
+1. En Inicio solo ves el título, las secciones y el video destacado.
+<br>
+2. En Ideas generas ideas y el pack para YouTube.
+<br>
+3. En Calendario ves solo días con carrera.
+<br>
+4. En Banco guardas lo que te gusta.
+<br>
+5. En Noticias ves lo que pasó ese día.
+<br>
+6. En IA te dice qué video hacer hoy.
+</p>
+</div>
+<p style="text-align:center;color:#aaa;font-size:12px">
+En Inicio solo está esto. Para generar ideas, vete a 💡 Ideas abajo.
+</p>
+</div>
 
-  <nav>
-    <button id="b1" class="act" onclick="ver('inicio')">
-      🏠 Inicio
-    </button>
-    <button id="b2" onclick="ver('ideas')">
-      💡 Ideas
-    </button>
-    <button id="b3" onclick="ver('cal')">
-      📅 Calendario
-    </button>
-    <button id="b4" onclick="ver('banco')">
-      🏦 Banco
-    </button>
-  </nav>
+<!-- IDEAS -->
+<div class="pagina" id="pagIdeas">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 style="margin:0">
+💡 Ideas
+</h2>
+<span style="font-size:22px">
+➕ 📸 Historias
+</span>
+</div>
+<div class="stories">
+<button class="story" onclick="historia('F1')">
+<div class="circulo">
+🏎️
+</div>
+<span>
+F1
+</span>
+</button>
+<button class="story" onclick="historia('MotoGP')">
+<div class="circulo">
+🏍️
+</div>
+<span>
+MotoGP
+</span>
+</button>
+<button class="story" onclick="historia('Coches')">
+<div class="circulo">
+🚗
+</div>
+<span>
+Coches
+</span>
+</button>
+<button class="story" onclick="historia('Circuitos')">
+<div class="circulo">
+🏁
+</div>
+<span>
+Circuitos
+</span>
+</button>
+<button class="story" onclick="historia('Fichajes')">
+<div class="circulo">
+🆕
+</div>
+<span>
+Fichajes
+</span>
+</button>
+<button class="story" onclick="historia('Hoy')">
+<div class="circulo">
+🔥
+</div>
+<span>
+Hoy
+</span>
+</button>
+</div>
+<p id="textoHistoria" style="color:#FFD700;font-size:13px"></p>
+<p>
+🔍 ¿De qué hablamos hoy?
+</p>
+<input id="tema" placeholder="Ej: Verstappen" value="Verstappen">
+<br>
+<label>
+¿Cuántas ideas quieres?
+</label>
+<br>
+<select id="numIdeas">
+<option value="5">
+5 ideas
+</option>
+<option value="10" selected>
+10 ideas
+</option>
+<option value="15">
+15 ideas
+</option>
+<option value="20">
+20 ideas
+</option>
+<option value="25">
+25 ideas
+</option>
+</select>
+<br>
+<select id="que">
+<option>
+🏎️ Piloto / F1
+</option>
+<option>
+🏍️ Piloto / MotoGP
+</option>
+<option>
+🚗 Coche
+</option>
+<option>
+🏁 Carrera
+</option>
+<option>
+🏁 Circuito
+</option>
+<option>
+🆕 Nueva incorporación
+</option>
+</select>
+<br>
+<select id="tipo">
+<option>
+Short - 60 segundos viral
+</option>
+<option>
+Vídeo Largo - 8 min
+</option>
+<option>
+TikTok - 30 seg
+</option>
+</select>
+<br>
+<select id="estilo">
+<option>
+Profesional + humor
+</option>
+<option>
+Solo humor
+</option>
+<option>
+Solo profesional
+</option>
+<option>
+Épico
+</option>
+</select>
+<br>
+<button class="btn" onclick="generar()">
+✨ GENERAR IDEAS
+</button>
+<div class="sect">
+<b>
+🏎️ F1
+</b>
+<br>
+<br>
+<div id="f1"></div>
+</div>
+<div class="sect">
+<b>
+🏍️ MotoGP
+</b>
+<br>
+<br>
+<div id="motogp"></div>
+</div>
+<div class="sect">
+<b>
+🏁 Circuitos
+</b>
+<br>
+<br>
+<div id="circuitos"></div>
+</div>
+<div class="sect">
+<b>
+🆕 Fichajes
+</b>
+<br>
+<br>
+<div id="fichajes"></div>
+<br>
+<input id="nuevoFichaje" placeholder="Añadir fichaje">
+<br>
+<button class="btn" onclick="addFichaje()">
+➕ AÑADIR
+</button>
+</div>
+<div id="elegida"></div>
+<div id="resultado"></div>
+</div>
 
-  <!-- ================= INICIO ================= -->
+<!-- CALENDARIO SOLO CARRERAS -->
+<div class="pagina" id="pagCalendario">
+<h2 style="margin:0">
+📅 Calendario
+</h2>
+<p style="color:#aaa;font-size:13px">
+Solo días con carrera de verdad. Si no hay carrera, pone Nada nuevo.
+</p>
+<p style="color:#aaa;font-size:12px">
+F1 • MotoGP • WEC • WRC • NASCAR • IndyCar • Formula E • DTM
+</p>
+<p id="mesTitulo" style="color:#FFD700;font-weight:bold"></p>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;color:#aaa;font-size:12px">
+<div>
+L
+</div>
+<div>
+M
+</div>
+<div>
+X
+</div>
+<div>
+J
+</div>
+<div>
+V
+</div>
+<div>
+S
+</div>
+<div>
+D
+</div>
+</div>
+<div class="calGrid" id="calGrid"></div>
+<div id="detalleDia"></div>
+<div id="listaCalendario"></div>
+</div>
 
-  <section id="inicio" class="act">
+<!-- BANCO -->
+<div class="pagina" id="pagBanco">
+<h2 style="margin:0">
+🏦 Banco
+</h2>
+<p style="color:#aaa;font-size:13px">
+Tu banco: ideas guardadas, guiones, hashtags, sonidos y plantillas.
+</p>
+<button class="btn" onclick="guardarEnBanco()">
+💾 GUARDAR LA IDEA ELEGIDA EN EL BANCO
+</button>
+<div id="bancoLista"></div>
+<div class="bancoCard">
+<b>
+🎙️ Sonidos / Voz hombre
+</b>
+<br>
+<br>
+- Intro: Hola garaje, bienvenidos a @GarajeCurioso
+<br>
+- Outro: Suscríbete a @GarajeCurioso
+<br>
+- Efecto: Motor + derrape
+<br>
+<button class="copybtn" onclick="copiarBanco('Hola garaje, bienvenidos a @GarajeCurioso')">
+📋 COPIAR INTRO
+</button>
+</div>
+<div class="bancoCard">
+<b>
+#️⃣ Hashtags que siempre funcionan
+</b>
+<br>
+<br>
+#GarajeCurioso #F1 #MotoGP #Coches #Carreras #Fichajes #Shorts #Viral
+<br>
+<button class="copybtn" onclick="copiarBanco('#GarajeCurioso #F1 #MotoGP #Coches #Carreras #Fichajes')">
+📋 COPIAR #
+</button>
+</div>
+<div class="bancoCard">
+<b>
+🖼️ Plantillas de miniatura
+</b>
+<br>
+<br>
+1. Cara sorpresa + coche grande + flecha roja
+<br>
+2. VS: Piloto vs Piloto, mitad y mitad
+<br>
+3. Número gigante: 1000 CV
+<br>
+<button class="copybtn" onclick="copiarBanco('Miniatura: Cara sorpresa + coche grande + flecha roja')">
+📋 COPIAR IDEA
+</button>
+</div>
+<div class="bancoCard">
+<b>
+📝 Plantilla de guion PRO + humor
+</b>
+<br>
+<br>
+Hook 3 seg: ¿Sabías que...?
+<br>
+Minuto 1: El dato
+<br>
+Minuto 2: Por qué pasó
+<br>
+Final: El dato que flipa + pregunta
+<br>
+<button class="copybtn" onclick="copiarBanco('Hook: ¿Sabías que...? Dato, por qué pasó, final que flipa')">
+📋 COPIAR GUION
+</button>
+</div>
+</div>
 
-    <div class="statgrid">
-      <div class="stat">
-        <b>10</b>
-        <span>IDEAS PRO</span>
-      </div>
-      <div class="stat">
-        <b>▶️+🎙️</b>
-        <span>JUNTOS</span>
-      </div>
-      <div class="stat">
-        <b>🎙️</b>
-        <span>VOZ HOMBRE</span>
-      </div>
-      <div class="stat">
-        <b>😂</b>
-        <span>HUMOR</span>
-      </div>
-    </div>
+<!-- NOTICIAS POR DIA -->
+<div class="pagina" id="pagNoticias">
+<h2 style="margin:0">
+📰 Noticias
+</h2>
+<p style="color:#aaa;font-size:13px">
+Lo que ha pasado ese día. Si no ha pasado nada, pone Nada nuevo.
+</p>
+<p id="fechaHoy" style="color:#ccc;font-size:13px"></p>
+<div class="nuevoHoy">
+<h3 style="margin:0;color:#FFD700">
+🔥 LO NUEVO DE HOY
+</h3>
+<div id="listaTitulares"></div>
+</div>
+<div id="detalleNoticia"></div>
+</div>
 
-    <div class="box">
-      <h3>🎬 VÍDEO DESTACADO</h3>
-      <p>Dale al ▶️ y se tiene que ver.</p>
-      <div class="video-main">
-        <iframe
-          src="https://www.youtube.com/embed?listType=search&list=coches+deportivos+2026"
-          allowfullscreen
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
-      </div>
-    </div>
+<!-- IA -->
+<div class="pagina" id="pagIA">
+<h2 style="margin:0">
+🤖 IA de Garaje Curioso
+</h2>
+<p style="color:#aaa;font-size:13px">
+Dime de qué quieres hablar y la IA te dice qué vídeo hacer, por qué, a qué hora y qué título usar.
+</p>
+<div class="iaBox">
+<h3>
+🤖 Pregúntale a la IA
+</h3>
+<p style="color:#ccc;font-size:13px">
+Escribe un piloto, coche, carrera o circuito.
+</p>
+<input id="iaTema" placeholder="Ej: Verstappen, Nuevo coche, Mónaco" value="Verstappen">
+<br>
+<select id="iaObjetivo">
+<option value="viral">
+Quiero que se haga viral
+</option>
+<option value="subs">
+Quiero ganar suscriptores
+</option>
+<option value="facil">
+Quiero un video fácil y rápido
+</option>
+<option value="largo">
+Quiero un video largo para ganar más
+</option>
+</select>
+<br>
+<button class="btn2" onclick="preguntarIA()">
+🤖 PREGUNTAR A LA IA
+</button>
+<button class="btn" onclick="preguntarIAHoy()">
+🔥 ¿QUÉ HAGO HOY?
+</button>
+</div>
+<div id="respuestaIA"></div>
+<div class="iaBox">
+<h3>
+📊 Lo que mira la IA
+</h3>
+<p style="color:#ccc;font-size:13px">
+- Si hoy hay carrera o noticia de ese tema
+<br>
+- Si es un piloto que está de moda
+<br>
+- Si el título tiene gancho
+<br>
+- Mejor hora para subir
+<br>
+- Mejor formato: Short o Largo
+<br>
+- Qué no hacer para no fallar
+</p>
+</div>
+<div class="iaBox">
+<h3>
+💬 Ejemplos para probar
+</h3>
+<p style="color:#ccc;font-size:13px">
+- Verstappen
+<br>
+- Alonso
+<br>
+- Nuevo coche presentado
+<br>
+- Mónaco
+<br>
+- Fichaje piloto
+</p>
+<button class="btn2" onclick="ejemploIA('Verstappen')">
+Probar: Verstappen
+</button>
+<button class="btn2" onclick="ejemploIA('Alonso')">
+Probar: Alonso
+</button>
+<button class="btn2" onclick="ejemploIA('Nuevo coche presentado')">
+Probar: Coche nuevo
+</button>
+<button class="btn2" onclick="ejemploIA('Mónaco')">
+Probar: Mónaco
+</button>
+<button class="btn2" onclick="ejemploIA('Marquez')">
+Probar: Marquez
+</button>
+</div>
+</div>
 
-    <div class="box">
-      <h3>🔍 ¿De qué hablamos hoy?</h3>
+<!-- NAV -->
+<div class="nav">
+<button class="active" id="navInicio" onclick="irA('Inicio')">
+<b>
+🏠
+</b>
+Inicio
+</button>
+<button id="navIdeas" onclick="irA('Ideas')">
+<b>
+💡
+</b>
+Ideas
+</button>
+<button id="navCalendario" onclick="irA('Calendario')">
+<b>
+📅
+</b>
+Calend.
+</button>
+<button id="navBanco" onclick="irA('Banco')">
+<b>
+🏦
+</b>
+Banco
+</button>
+<button id="navNoticias" onclick="irA('Noticias')">
+<b>
+📰
+</b>
+Noticias
+</button>
+<button id="navIA" onclick="irA('IA')">
+<b>
+🤖
+</b>
+IA
+</button>
+</div>
 
-      <input
-        id="coche"
-        placeholder="Ej: Seat Ibiza, Verstappen, Ferrari, Nürburgring...">
-
-      <div class="chips">
-        <button class="chip" onclick="poner('Seat Ibiza')">Seat Ibiza</button>
-        <button class="chip" onclick="poner('Verstappen')">Verstappen</button>
-        <button class="chip" onclick="poner('Ferrari')">Ferrari</button>
-        <button class="chip" onclick="poner('Nürburgring')">Nürburgring</button>
-        <button class="chip" onclick="poner('Golf GTI')">Golf GTI</button>
-        <button class="chip" onclick="poner('Fernando Alonso')">Alonso</button>
-        <button class="chip" onclick="poner('Lamborghini')">Lambo</button>
-        <button class="chip" onclick="poner('Red Bull F1')">Red Bull F1</button>
-      </div>
-
-      <label style="display:block;margin-top:14px">¿QUÉ ES?</label>
-      <select id="tipoTema">
-        <option value="auto">🚗 Coche / Marca</option>
-        <option value="piloto">🏎️ Piloto / F1</option>
-        <option value="circuito">🏁 Circuito</option>
-        <option value="marca">🏭 Marca</option>
-        <option value="tema">💡 Tema libre</option>
-      </select>
-
-      <label style="display:block;margin-top:10px">TIPO DE VÍDEO</label>
-      <select id="tipo">
-        <option>Short - 60 segundos viral</option>
-        <option>Video largo - 8 minutos</option>
-        <option>Video curiosidad - 3 minutos</option>
-        <option>Comparativa</option>
-        <option>Historia</option>
-      </select>
-
-      <label style="display:block;margin-top:10px">ESTILO</label>
-      <select id="estilo">
-        <option>Profesional + humor</option>
-        <option>Serio y con datos</option>
-        <option>Locura / exagerado</option>
-        <option>Para niños / familia</option>
-      </select>
-
-      <button class="btn btn-y" onclick="generar()">
-        ✨ DAME 10 IDEAS PRO
-      </button>
-
-      <button class="btn" onclick="ver('ideas')">
-        👉 VER MIS IDEAS
-      </button>
-    </div>
-
-    <div class="box">
-      <h3>🎙️ VOZ DE HOMBRE - Super realista</h3>
-      <p>Ahora busca la voz masculina en español.</p>
-      <div class="voice-box">
-        <button class="v1" onclick="probarVoz(0)">Hombre Grave</button>
-        <button class="v2" onclick="probarVoz(1)">Hombre Natural ⭐</button>
-        <button class="v3" onclick="probarVoz(2)">Hombre Energía</button>
-      </div>
-      <select id="vozSelect" style="margin-top:10px">
-        <option value="1">⭐ Hombre Natural - Lo más parecido a una persona</option>
-        <option value="0">Hombre Grave - Presentador serio</option>
-        <option value="2">Hombre Energía - Más rápido y divertido</option>
-      </select>
-    </div>
-
-    <div class="box">
-      <h3>
+<script>
+// NAVEGACION
+function irA(p) {
+document
+.querySelectorAll('.pagina')
+.forEach(function(x) {
+x.classList.remove('active');
+});
+document
+.querySelectorAll('.nav button')
+.forEach(function(x) {
+x.classList.remove('active');
+});
+document.getElementById('pag' + p).classList.add('active');
+document.getElementById('nav' + p).classList.add('active');
+window.scrollTo(0, 0);
+if (p == 'Calendario') {
+renderCalendario();
+}
+if (p == 'Noticias') {
+renderTitularesHoy();
+}
+}
+// NOTICIAS POR DIA
+// Cada noticia tiene dia
+// Si ese dia no tiene noticia, sale Nada nuevo
+const NOTICIAS = [
+{
+dia: 6,
+cat: "Coches",
+img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
+tit: "🚗 Nuevo coche presentado hoy: más de 1000 CV",
+desc: "Hoy se ha presentado un nuevo superdeportivo.",
+info: "Presentación oficial hoy. Más de 1000 CV, aerodinámica nueva y un sonido brutal. Te cuento precio, potencia real, cuándo sale y 3 datos que nadie está contando.",
+tema: "Nuevo coche presentado"
+},
+{
+dia: 6,
+cat: "F1",
+img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80",
+tit: "🏁 Carrera importante este fin de semana",
+desc: "Carrera clave para el campeonato.",
+info: "Los dos primeros separados por pocos puntos. Qué necesita cada piloto, estrategia y por qué en este circuito siempre pasa algo en la última vuelta.",
+tema: "Carrera importante"
+},
+{
+dia: 6,
+cat: "F1",
+img: "https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=80",
+tit: "🏎️ Fichaje bomba: un piloto cambia de equipo",
+desc: "Un piloto cambia de equipo y nadie lo esperaba.",
+info: "Fichaje confirmado hoy. Por qué se ha ido, cuánto cobra y quién le sustituye.",
+tema: "Fichaje piloto"
+},
+{
+dia: 10,
+cat: "Circuitos",
+img: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80",
+tit: "🏁 Nürburgring: vuelta récord",
+desc: "Nuevo récord en Nürburgring.",
+info: "Vuelta récord en el Infierno Verde. 20,8 km, 73 curvas. Qué coche lo ha hecho y por qué nadie había bajado de ese tiempo.",
+tema: "Nürburgring récord"
+},
+{
+dia: 12,
+cat: "MotoGP",
+img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=80",
+tit: "🏍️ MotoGP: nueva moto presentada hoy",
+desc: "Nueva moto para la próxima temporada.",
+info: "Presentación hoy en MotoGP. Nueva aerodinámica, nuevo motor y nuevo piloto.",
+tema: "Nueva moto MotoGP"
+},
+{
+dia: 15,
+cat: "Coches",
+img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80",
+tit: "🚗 Vuelve un mito: coche histórico",
+desc: "Vuelve un modelo histórico.",
+info: "Lanzamiento hoy. Vuelve un modelo histórico con versión moderna. Qué cambia y qué se mantiene.",
+tema: "Lanzamiento coche histórico"
+},
+{
+dia: 20,
+cat: "F1",
+img: "https://images.unsplash.com/photo-1552345387-67b7c85a4c1a?w=900&q=80",
+tit: "🏎️ Alonso: lo que ha dicho hoy",
+desc: "Declaraciones de Alonso hoy.",
+info: "Alonso ha hablado hoy y ha dejado un titular que nadie esperaba. Qué ha dicho y qué significa.",
+tema: "Alonso"
+},
+{
+dia: 7,
+cat: "MotoGP",
+img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80",
+tit: "🏍️ Caída en carrera y remontada brutal",
+desc: "Un piloto se cae y remonta hasta el podio.",
+info: "Carrera loca hoy en MotoGP. Caída en la vuelta 3, remontada y podio. Te cuento qué pasó vuelta a vuelta.",
+tema: "MotoGP remontada"
+},
+{
+dia: 13,
+cat: "F1",
+img: "https://images.unsplash.com/photo-1504707748692-419802cf939d?w=900&q=80",
+tit: "🏎️ Polémica en Mónaco: toque en la primera curva",
+desc: "Toque en la primera curva que cambia la carrera.",
+info: "Polémica hoy en Mónaco. Toque en la primera curva, sanción y enfado. Te explico quién tuvo la culpa.",
+tema: "Polémica Mónaco"
+},
+{
+dia: 14,
+cat: "WEC",
+img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80",
+tit: "🏁 Le Mans: gana el coche que nadie esperaba",
+desc: "Sorpresa total en Le Mans.",
+info: "24 horas de carrera y gana el coche que nadie esperaba. Te cuento cómo aguantaron y el momento clave.",
+tema: "Le Mans"
+},
+{
+dia: 21,
+cat: "NASCAR",
+img: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80",
+tit: "🏁 NASCAR: final a 3 bandas en Daytona",
+desc: "Final de infarto en Daytona.",
+info: "Final a 3 bandas en Daytona. Foto finish. Te cuento quién ganó por milésimas.",
+tema: "NASCAR Daytona"
+},
+{
+dia: 27,
+cat: "F1",
+img: "https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=80",
+tit: "🏎️ Monza: adelantamiento del año",
+desc: "El adelantamiento del año en Monza.",
+info: "Adelantamiento brutal en Monza a 340 km/h. Te explico cómo lo hizo y por qué nadie más se atreve.",
+tema: "Monza"
+},
+{
+dia: 28,
+cat: "WRC",
+img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
+tit: "🏁 WRC: salto gigante en Finlandia",
+desc: "Salto de 60 metros en Finlandia.",
+info: "Rally de Finlandia. Salto de 60 metros y aterrizaje perfecto. Te cuento cómo no se rompe el coche.",
+tema: "WRC Finlandia"
+},
+{
+dia: 28,
+cat: "Formula E",
+img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80",
+tit: "⚡ Formula E: coche eléctrico gana en la última vuelta",
+desc: "Victoria en la última vuelta.",
+info: "Formula E hoy. Victoria en la última vuelta con la batería al límite. Te explico la estrategia.",
+tema: "Formula E"
+}
+];
+// HERO
+let nIdx = 0;
+document.getElementById('fechaHoy').innerText =
+new Date().toLocaleDateString('es-ES', {
+weekday: 'long',
+day: 'numeric',
+month: 'long',
+year: 'numeric'
+});
+function renderHero() {
+document.getElementById('heroImgs').innerHTML =
+NOTICIAS.map(function(n, i) {
+return '<img class="' + (i == 0 ? 'active' : '') + '" src="' + n.img + '">';
+}).join('');
+document.getElementById('heroDots').innerHTML =
+NOTICIAS.map(function(n, i) {
+return '<span class="dot ' + (i == 0 ? 'on' : '') + '"></span>';
+}).join('');
+document.getElementById('heroTit').innerText = '🔥 ' + NOTICIAS[0].tit;
+}
+renderHero();
+setInterval(function() {
+let imgs = document.querySelectorAll('#heroImgs img');
+let dots = document.querySelectorAll('.dot');
+imgs[nIdx].classList.remove('active');
+dots[nIdx].classList.remove('on');
+nIdx = (nIdx + 1) % NOTICIAS.length;
+imgs[nIdx].classList.add('active');
+dots[nIdx].classList.add('on');
+document.getElementById('heroTit').innerText = '🔥 ' + NOTICIAS[nIdx].tit;
+}, 3000);
+// SECCIONES
+let seccionActual = 'Todo';
+function cambiarSeccion(s, btn) {
+seccionActual = s;
+document
+.querySelectorAll('.seccionBtn')
+.forEach(function(b) {
+b.classList.remove('active');
+});
+if (btn) {
+btn.classList.add('active');
+}
+let textos = {
+Todo: {
+t: '🏠 Todo',
+d: 'Todo junto: F1, MotoGP, Coches, Circuitos y Fichajes. Abajo el video destacado.'
+},
+F1: {
+t: '🏎️ F1',
+d: 'Solo F1. Ve a Ideas y toca un piloto de F1 para generar ideas.'
+},
+MotoGP: {
+t: '🏍️ MotoGP',
+d: 'Solo MotoGP. Ve a Ideas y toca un piloto de MotoGP.'
+},
+Coches: {
+t: '🚗 Coches',
+d: 'Solo coches. Ve a Noticias para ver coches nuevos de hoy.'
+},
+Circuitos: {
+t: '🏁 Circuitos',
+d: 'Solo circuitos. Nürburgring, Monza, Spa... Ve a Calendario para ver qué circuito toca hoy.'
+},
+Fichajes: {
+t: '🆕 Fichajes',
+d: 'Solo fichajes. Ve a Ideas, abajo están los fichajes para añadir nuevos.'
+}
+};
+let info = textos[s];
+document.getElementById('seccionInfo').innerHTML =
+'<h3>' + info.t + '</h3><p>' + info.d + '</p>';
+renderTitularesHoy();
+}
+cambiarSeccion('Todo', document.querySelector('.seccionBtn'));
+// HISTORIAS
+function historia(t) {
+document.getElementById('textoHistoria').innerText =
+'📌 Historia: ' + t + ' - Toca un piloto de ' + t + ' abajo para generar ideas.';
+document.getElementById('tema').value = t;
+if (t == 'F1') {
+document.getElementById('tema').value = 'Verstappen';
+}
+if (t == 'MotoGP') {
+document.getElementById('tema').value = 'Marquez';
+}
+if (t == 'Coches') {
+document.getElementById('tema').value = 'Nuevo coche presentado';
+}
+if (t == 'Circuitos') {
+document.getElementById('tema').value = 'Nürburgring';
+}
+if (t == 'Fichajes') {
+document.getElementById('tema').value = 'Fichaje piloto';
+}
+if (t == 'Hoy') {
+document.getElementById('tema').value = NOTICIAS[0].tema;
+}
+}
+// NOTICIAS - SOLO LAS DE HOY
+function renderTitularesHoy() {
+let hoy = new Date().getDate();
+let lista = NOTICIAS.filter(function(n) {
+return n.dia == hoy;
+});
+if (lista.length == 0) {
+document.getElementById('listaTitulares').innerHTML =
+'<div class="nada">😴 Nada nuevo hoy.<br><br>No ha pasado nada nuevo hoy en F1, MotoGP o Coches.<br>Vuelve mañana o mira el Calendario para ver la próxima carrera.</div>';
+return;
+}
+document.getElementById('listaTitulares').innerHTML =
+lista.map(function(n) {
+let idx = NOTICIAS.indexOf(n);
+return '<div class="titular" onclick="abrirTitular(' + idx + ')"><img src="' + n.img + '"><div><span>' + n.cat + ' • DÍA ' + n.dia + '</span><br><b>' + n.tit + '</b><p>' + n.desc + '</p><p style="color:#FFD700">👆 Toca para ver toda la noticia</p></div></div>';
+}).join('');
+}
+renderTitularesHoy();
+function abrirTitular(idx) {
+let n = NOTICIAS[idx];
+nIdx = idx;
+document.getElementById('detalleNoticia').innerHTML =
+'<div class="newsDetail">' +
+'<img src="' + n.img + '">' +
+'<span style="color:#FFD700;font-size:12px">' + n.cat + ' • DÍA ' + n.dia + '</span>' +
+'<h3>' + n.tit + '</h3>' +
+'<p>' + n.desc + '</p>' +
+'<p>' + n.info + '</p>' +
+'
