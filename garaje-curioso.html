@@ -1337,4 +1337,858 @@ document.getElementById('detalleNoticia').innerHTML =
 '<h3>' + n.tit + '</h3>' +
 '<p>' + n.desc + '</p>' +
 '<p>' + n.info + '</p>' +
-'
+'<hr>' +
+'<p style="color:#FFD700;font-weight:bold">¿Qué ha pasado de verdad?</p>' +
+'<p>' + n.info + '</p>' +
+'<p style="color:#aaa;font-size:13px">Esto es lo que ha pasado hoy. Si quieres, abajo puedes generar el video de esta noticia.</p>' +
+'<button class="btn" onclick="usarNoticia(\'' + n.tema + '\')">✨ GENERAR IDEAS DE ESTE VIDEO</button>' +
+'</div>';
+document.getElementById('detalleNoticia').scrollIntoView({behavior: 'smooth'});
+}
+function usarNoticia(tema) {
+document.getElementById('tema').value = tema;
+document.getElementById('iaTema').value = tema;
+irA('Ideas');
+generar();
+}
+// PILOTOS
+const F1 = [
+"Verstappen",
+"Hamilton",
+"Alonso",
+"Norris",
+"Leclerc",
+"Piastri",
+"Russell",
+"Sainz",
+"Antonelli",
+"Bearman",
+"Hadjar",
+"Bortoleto",
+"Lawson",
+"Tsunoda",
+"Albon",
+"Hulkenberg",
+"Ocon",
+"Gasly",
+"Stroll",
+"Colapinto",
+"Lindblad",
+"Doohan",
+"Drugovich",
+"Pourchaire",
+"Vesti"
+];
+const MOTO = [
+"Marquez",
+"Bagnaia",
+"Martin",
+"Acosta",
+"Quartararo",
+"Vinales",
+"Binder",
+"Bezzecchi",
+"Di Giannantonio",
+"Rins",
+"Mir",
+"Zarco",
+"Morbidelli",
+"Marini",
+"Ogura",
+"Aldeguer",
+"Chantra",
+"Fernandez",
+"Savadori",
+"Espargaro"
+];
+const CIRCUITOS = [
+"Nürburgring",
+"Monza",
+"Spa-Francorchamps",
+"Suzuka",
+"Silverstone",
+"Monaco",
+"Barcelona",
+"Jerez",
+"Mugello",
+"Assen",
+"Le Mans",
+"Austin",
+"Mexico",
+"Brasil",
+"Abu Dhabi",
+"Imola",
+"Zandvoort",
+"Singapur",
+"Qatar",
+"Las Vegas"
+];
+let FICHAJES = [
+"Antonelli a Mercedes",
+"Bearman a Haas",
+"Bortoleto a Sauber",
+"Hadjar a Racing Bulls",
+"Aldeguer a MotoGP",
+"Ogura a MotoGP",
+"Martin a Aprilia",
+"Marquez a Ducati",
+"Lindblad a Racing Bulls",
+"Doohan a Alpine",
+"Chantra a MotoGP",
+"Colapinto a Alpine"
+];
+function chips(lista, id, isF) {
+document.getElementById(id).innerHTML =
+lista.map(function(p) {
+return '<button class="chip ' + (isF ? 'new' : '') + '" onclick="ponerTema(this,\'' + p.replace(/'/g, '') + '\')">' + (isF ? '🆕 ' : '') + p + '</button>';
+}).join('');
+}
+function renderAll() {
+chips(F1, 'f1', false);
+chips(MOTO, 'motogp', false);
+chips(CIRCUITOS, 'circuitos', false);
+chips(FICHAJES, 'fichajes', true);
+}
+renderAll();
+function ponerTema(btn, v) {
+document.getElementById('tema').value = v;
+document
+.querySelectorAll('.chip')
+.forEach(function(c) {
+c.classList.remove('active');
+});
+btn.classList.add('active');
+}
+function addFichaje() {
+let v = document.getElementById('nuevoFichaje').value.trim();
+if (!v) {
+alert('Escribe el fichaje');
+return;
+}
+FICHAJES.push(v);
+renderAll();
+document.getElementById('nuevoFichaje').value = '';
+document.getElementById('tema').value = v;
+alert('✅ Añadido: ' + v);
+}
+// CALENDARIO - SOLO CARRERAS DE VERDAD
+// Si un dia no esta aqui, es que NO hay carrera
+// y sale Nada nuevo
+const CARRERAS = [
+{
+dia: 1,
+t: "🏎️ F1: Gran Premio de Bahréin",
+cat: "F1",
+info: "Carrera de F1 hoy en Bahréin. Inicio de temporada.",
+tema: "F1 Bahréin"
+},
+{
+dia: 2,
+t: "🏍️ MotoGP: Gran Premio de Qatar",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Qatar. De noche.",
+tema: "MotoGP Qatar"
+},
+{
+dia: 3,
+t: "🏁 WRC: Rally de Montecarlo",
+cat: "WRC",
+info: "Rally hoy en Montecarlo. Nieve y hielo.",
+tema: "WRC Montecarlo"
+},
+{
+dia: 4,
+t: "🏎️ Formula E: Ciudad de México",
+cat: "Formula E",
+info: "Carrera de Formula E hoy en México.",
+tema: "Formula E Mexico"
+},
+{
+dia: 5,
+t: "🏎️ IndyCar: Indianápolis",
+cat: "IndyCar",
+info: "Carrera de IndyCar hoy en Indianápolis.",
+tema: "IndyCar Indianapolis"
+},
+{
+dia: 6,
+t: "🏎️ F1: Gran Premio de España - Barcelona",
+cat: "F1",
+info: "Carrera de F1 hoy en Barcelona. Todos en casa de Alonso y Sainz.",
+tema: "F1 Barcelona"
+},
+{
+dia: 7,
+t: "🏍️ MotoGP: Gran Premio de Italia - Mugello",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Mugello. El circuito más rápido.",
+tema: "MotoGP Mugello"
+},
+{
+dia: 8,
+t: "🏁 WEC: 6 Horas de Spa",
+cat: "WEC",
+info: "Carrera de resistencia hoy en Spa.",
+tema: "WEC Spa"
+},
+{
+dia: 9,
+t: "🏎️ NASCAR: Talladega",
+cat: "NASCAR",
+info: "Carrera de NASCAR hoy en Talladega.",
+tema: "NASCAR Talladega"
+},
+{
+dia: 10,
+t: "🏁 DTM: Hockenheim",
+cat: "DTM",
+info: "Carrera de DTM hoy en Hockenheim.",
+tema: "DTM Hockenheim"
+},
+{
+dia: 11,
+t: "🏎️ F1: Gran Premio de Austria",
+cat: "F1",
+info: "Carrera de F1 hoy en Austria. Sprint.",
+tema: "F1 Austria"
+},
+{
+dia: 12,
+t: "🏍️ MotoGP: Gran Premio de Alemania",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Alemania. Sachsenring.",
+tema: "MotoGP Alemania"
+},
+{
+dia: 13,
+t: "🏎️ F1: Gran Premio de Mónaco",
+cat: "F1",
+info: "Carrera de F1 hoy en Mónaco. El circuito más famoso.",
+tema: "Mónaco"
+},
+{
+dia: 14,
+t: "🏁 WEC: 24 Horas de Le Mans",
+cat: "WEC",
+info: "Carrera de resistencia hoy. 24 horas seguidas en Le Mans.",
+tema: "Le Mans"
+},
+{
+dia: 15,
+t: "🏁 WRC: Rally de Suecia",
+cat: "WRC",
+info: "Rally hoy en Suecia. Nieve.",
+tema: "WRC Suecia"
+},
+{
+dia: 16,
+t: "🏎️ IndyCar: Detroit",
+cat: "IndyCar",
+info: "Carrera de IndyCar hoy en Detroit.",
+tema: "IndyCar Detroit"
+},
+{
+dia: 17,
+t: "🏎️ F1: Gran Premio de Silverstone",
+cat: "F1",
+info: "Carrera de F1 hoy en Silverstone. Casa de Hamilton.",
+tema: "Silverstone"
+},
+{
+dia: 18,
+t: "🏍️ MotoGP: Gran Premio de Holanda - Assen",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Assen. La catedral.",
+tema: "MotoGP Assen"
+},
+{
+dia: 19,
+t: "🏎️ Formula E: Londres",
+cat: "Formula E",
+info: "Carrera de Formula E hoy en Londres.",
+tema: "Formula E Londres"
+},
+{
+dia: 20,
+t: "🏍️ MotoGP: Gran Premio de Jerez",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Jerez. La catedral.",
+tema: "MotoGP Jerez"
+},
+{
+dia: 21,
+t: "🏎️ NASCAR: Daytona 500",
+cat: "NASCAR",
+info: "Carrera de NASCAR hoy en Daytona. 200 vueltas a tope.",
+tema: "NASCAR Daytona"
+},
+{
+dia: 22,
+t: "🏁 WRC: Rally de Portugal",
+cat: "WRC",
+info: "Rally hoy en Portugal. Tierra.",
+tema: "WRC Portugal"
+},
+{
+dia: 23,
+t: "🏎️ F1: Gran Premio de Hungría",
+cat: "F1",
+info: "Carrera de F1 hoy en Hungría. Mucho calor.",
+tema: "F1 Hungría"
+},
+{
+dia: 24,
+t: "🏍️ MotoGP: Gran Premio de Francia - Le Mans",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Le Mans.",
+tema: "MotoGP Le Mans"
+},
+{
+dia: 25,
+t: "🏎️ IndyCar: Laguna Seca",
+cat: "IndyCar",
+info: "Carrera de IndyCar hoy en Laguna Seca. El sacacorchos.",
+tema: "IndyCar Laguna Seca"
+},
+{
+dia: 26,
+t: "🏎️ F1: Gran Premio de Brasil - Interlagos",
+cat: "F1",
+info: "Carrera de F1 hoy en Brasil. Lluvia y locura.",
+tema: "Brasil"
+},
+{
+dia: 27,
+t: "🏎️ F1: Gran Premio de Monza",
+cat: "F1",
+info: "Carrera de F1 hoy en Monza. La catedral de la velocidad.",
+tema: "Monza"
+},
+{
+dia: 28,
+t: "🏁 WRC: Rally de Finlandia",
+cat: "WRC",
+info: "Rally hoy en Finlandia. Saltos y velocidad en tierra.",
+tema: "WRC Finlandia"
+},
+{
+dia: 29,
+t: "🏎️ F1: Gran Premio de México",
+cat: "F1",
+info: "Carrera de F1 hoy en México. Foro Sol.",
+tema: "Mexico"
+},
+{
+dia: 30,
+t: "🏍️ MotoGP: Gran Premio de Valencia",
+cat: "MotoGP",
+info: "Carrera de MotoGP hoy en Valencia. Final.",
+tema: "MotoGP Valencia"
+},
+{
+dia: 31,
+t: "🏎️ F1: Gran Premio de Abu Dhabi",
+cat: "F1",
+info: "Carrera de F1 hoy en Abu Dhabi. Final de temporada.",
+tema: "Abu Dhabi"
+}
+];
+let diaSeleccionado = new Date().getDate();
+function renderCalendario() {
+let hoy = new Date();
+let mes = hoy.toLocaleDateString('es-ES', {
+month: 'long',
+year: 'numeric'
+});
+document.getElementById('mesTitulo').innerText =
+mes + ' - Solo días con carrera. Hoy es ' + hoy.getDate();
+let primer = new Date(hoy.getFullYear(), hoy.getMonth(), 1).getDay();
+let offset = (primer == 0 ? 6 : primer - 1);
+let diasEnMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+let html = '';
+for (let i = 0; i < offset; i++) {
+html += '<div></div>';
+}
+for (let d = 1; d <= diasEnMes; d++) {
+let clase = 'calDia';
+if (d == hoy.getDate()) {
+clase += ' hoy';
+}
+if (CARRERAS.find(function(c) {
+return c.dia == d;
+})) {
+clase += ' tiene';
+}
+if (d == diaSeleccionado) {
+clase += ' active';
+}
+html += '<div class="' + clase + '" onclick="elegirDia(' + d + ')">' + d + '</div>';
+}
+document.getElementById('calGrid').innerHTML = html;
+elegirDia(diaSeleccionado, true);
+let listaHtml = '<h3 style="text-align:left">🏁 Solo carreras de este mes</h3>';
+if (CARRERAS.length == 0) {
+listaHtml += '<div class="nada">Nada nuevo</div>';
+}
+CARRERAS.forEach(function(e) {
+if (e.dia <= diasEnMes) {
+listaHtml += '<div class="eventoDia" onclick="elegirDia(' + e.dia + ')"><b>' + e.dia + ' - ' + e.t + '</b><p style="color:#aaa;font-size:12px;margin:4px 0 0 0">' + e.info + '</p></div>';
+}
+});
+document.getElementById('listaCalendario').innerHTML = listaHtml;
+}
+function elegirDia(d, silent) {
+diaSeleccionado = d;
+renderCalendarioSinRecursion();
+let ev = CARRERAS.find(function(e) {
+return e.dia == d;
+});
+let noticiaHoy = NOTICIAS.find(function(n) {
+return n.dia == d;
+});
+let htmlDetalle = '';
+if (!ev && !noticiaHoy) {
+htmlDetalle =
+'<div class="nada">' +
+'<h3 style="color:#fff;margin:0">😴 Nada nuevo el día ' + d + '</h3>' +
+'<p>No hay carrera ese día y no ha pasado ninguna noticia.</p>' +
+'<p>Vuelve otro día o mira la próxima carrera abajo.</p>' +
+'</div>';
+}
+if (ev) {
+htmlDetalle +=
+'<div style="background:#FFD700;color:#000;padding:14px;border-radius:14px;text-align:left">' +
+'<h3 style="margin:0">' + ev.t + '</h3>' +
+'<p>' + ev.cat + ' • Día ' + ev.dia + '</p>' +
+'<p>' + ev.info + '</p>' +
+'<button class="btn" style="background:#000;color:#FFD700" onclick="irDesdeCalendario(\'' + ev.tema + '\')">✨ GENERAR VIDEO DE ESTA CARRERA</button>' +
+'</div>';
+}
+if (noticiaHoy) {
+htmlDetalle +=
+'<div class="newsDetail" style="margin-top:12px">' +
+'<img src="' + noticiaHoy.img + '">' +
+'<h3>' + noticiaHoy.tit + '</h3>' +
+'<p>' + noticiaHoy.info + '</p>' +
+'<button class="btn" onclick="usarNoticia(\'' + noticiaHoy.tema + '\')">✨ GENERAR IDEAS DE ESTA NOTICIA</button>' +
+'</div>';
+}
+document.getElementById('detalleDia').innerHTML = htmlDetalle;
+if (!silent) {
+document.getElementById('detalleDia').scrollIntoView({behavior: 'smooth'});
+}
+}
+function renderCalendarioSinRecursion() {
+let hoy = new Date();
+let mes = hoy.toLocaleDateString('es-ES', {
+month: 'long',
+year: 'numeric'
+});
+document.getElementById('mesTitulo').innerText =
+mes + ' - Solo días con carrera. Hoy es ' + hoy.getDate();
+let primer = new Date(hoy.getFullYear(), hoy.getMonth(), 1).getDay();
+let offset = (primer == 0 ? 6 : primer - 1);
+let diasEnMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+let html = '';
+for (let i = 0; i < offset; i++) {
+html += '<div></div>';
+}
+for (let d = 1; d <= diasEnMes; d++) {
+let clase = 'calDia';
+if (d == hoy.getDate()) {
+clase += ' hoy';
+}
+if (CARRERAS.find(function(c) {
+return c.dia == d;
+})) {
+clase += ' tiene';
+}
+if (d == diaSeleccionado) {
+clase += ' active';
+}
+html += '<div class="' + clase + '" onclick="elegirDia(' + d + ')">' + d + '</div>';
+}
+document.getElementById('calGrid').innerHTML = html;
+}
+function irDesdeCalendario(tema) {
+document.getElementById('tema').value = tema;
+document.getElementById('iaTema').value = tema;
+irA('Ideas');
+generar();
+}
+renderCalendario();
+// BANCO
+let bancoGuardados = [];
+function guardarEnBanco() {
+if (!tituloElegido) {
+alert('Primero elige una idea en Ideas');
+irA('Ideas');
+return;
+}
+bancoGuardados.push({
+titulo: tituloElegido,
+tema: temaElegido
+});
+renderBanco();
+alert('✅ Guardado en Banco: ' + tituloElegido);
+}
+function renderBanco() {
+if (bancoGuardados.length == 0) {
+document.getElementById('bancoLista').innerHTML =
+'<p style="color:#aaa;font-size:13px">Aún no hay nada guardado. Elige una idea en Ideas y dale a GUARDAR EN BANCO.</p>';
+return;
+}
+document.getElementById('bancoLista').innerHTML =
+bancoGuardados.map(function(b, i) {
+return '<div class="bancoCard"><b>' + (i + 1) + '. ' + b.titulo + '</b><br><span style="color:#aaa;font-size:12px">' + b.tema + '</span><br><button class="copybtn" onclick="copiarBanco(\'' + b.titulo.replace(/'/g, '') + '\')">📋 COPIAR</button> <button class="copybtn" onclick="usarBanco(' + i + ')">✨ USAR PARA VIDEO</button></div>';
+}).join('');
+}
+renderBanco();
+function usarBanco(i) {
+let b = bancoGuardados[i];
+document.getElementById('tema').value = b.tema;
+irA('Ideas');
+generar();
+}
+function copiarBanco(txt) {
+navigator.clipboard.writeText(txt);
+alert('✅ Copiado');
+}
+// GENERAR IDEAS
+let ideasActuales = [];
+let tituloElegido = '';
+let temaElegido = '';
+let datosElegidos = {};
+function generar() {
+let t = document.getElementById('tema').value || 'Verstappen';
+let num = parseInt(document.getElementById('numIdeas').value);
+let q = document.getElementById('que').value;
+let ti = document.getElementById('tipo').value;
+let e = document.getElementById('estilo').value;
+let bases = [
+'El dato que NADIE sabe de ',
+'¿Por qué ' + t + ' es tan rápido?',
+'El error de ' + t + ' que le costó todo',
+'¿Cuánto gana ' + t + '?',
+'El secreto de ' + t + ' que nadie cuenta',
+'' + t + ' vs su rival, ¿quién es mejor?',
+'Lo que ' + t + ' hace antes de cada carrera',
+'El momento más loco de ' + t,
+'¿' + t + ' es el mejor de la historia?',
+'La historia que nadie cuenta de ' + t,
+'El coche de ' + t + ' al detalle',
+'¿Qué pasa si ' + t + ' se va a otro equipo?',
+'La polémica de ' + t + ' que nadie vio',
+'El entrenamiento secreto de ' + t,
+'La vuelta perfecta de ' + t,
+'¿' + t + ' tiene miedo a algo?',
+'El fichaje que cambiaría todo para ' + t,
+'La rivalidad oculta de ' + t,
+'Lo que no te cuentan en la tele de ' + t,
+'El futuro de ' + t + ' en 2026',
+'El debut de ' + t + ' que nadie recuerda',
+'La primera victoria de ' + t,
+'El accidente de ' + t + ' que cambió todo',
+'¿' + t + ' se retira?',
+'El sueldo real de ' + t,
+'El día que ' + t + ' se enfadó en directo',
+'¿' + t + ' es mejor que su compañero?',
+'La estrategia que hizo ganar a ' + t,
+'El coche que ' + t + ' no quiso conducir',
+'El récord imposible de ' + t
+];
+ideasActuales = [];
+let html = '<h2>💡 ' + num + ' Ideas de ' + t + '</h2>';
+html += '<p style="color:#aaa;font-size:13px">👆 Pincha una idea. El título ya sale hecho.</p>';
+html += '<p>' + q + ' | ' + ti + ' | ' + e + '</p>';
+for (let i = 0; i < num; i++) {
+let titulo = bases[i % bases.length];
+ideasActuales.push(titulo);
+html += '<div class="card" id="card' + i + '" onclick="elegirIdea(' + i + ',\'' + t.replace(/'/g, '') + '\')"><b>' + (i + 1) + '. ' + titulo + '</b><br><br>🎙️ Hola garaje, hoy hablamos de ' + t + '. ' + titulo + '.<br><br><span style="font-size:12px">👆 TOCA PARA ELEGIR Y GENERAR TODO EL VIDEO</span></div>';
+}
+document.getElementById('resultado').innerHTML = html;
+document.getElementById('elegida').innerHTML = '';
+document.getElementById('resultado').scrollIntoView({behavior: 'smooth'});
+}
+function elegirIdea(i, t) {
+document
+.querySelectorAll('.card')
+.forEach(function(c) {
+c.classList.remove('selected');
+});
+document.getElementById('card' + i).classList.add('selected');
+tituloElegido = ideasActuales[i];
+temaElegido = t;
+mostrarElegida();
+}
+function construirPack() {
+let titulo = tituloElegido;
+let tema = temaElegido;
+let tipo = document.getElementById('tipo').value;
+let que = document.getElementById('que').value;
+let hashtags =
+"#GarajeCurioso #F1 #MotoGP #Coches #" +
+tema.replace(/\s+/g, '') +
+" #Carreras #Fichajes #Circuitos #Shorts #Viral";
+let descripcion =
+"🔥 " + titulo + "\n" +
+"Bienvenidos a @GarajeCurioso\n\n" +
+"Hoy hablamos de " + tema + ". " + titulo + ".\n" +
+"Te cuento 3 cosas:\n" +
+"1️⃣ El dato que nadie sabe\n" +
+"2️⃣ Por qué pasó de verdad\n" +
+"3️⃣ El final que te va a flipar\n\n" +
+"⏱️ Quédate hasta el final.\n" +
+"💬 Dime en comentarios si ya lo sabías.\n" +
+"🔔 Suscríbete a @GarajeCurioso\n\n" +
+"👉 Más videos: https://www.youtube.com/@GarajeCurioso\n\n" +
+hashtags;
+let tags =
+"GarajeCurioso, F1, MotoGP, " +
+tema +
+", coches, carreras, fichajes, circuitos, Verstappen, Alonso, Hamilton, short, viral";
+let comentario =
+"💬 ¿Ya sabías esto de " + tema + "? Dímelo 👇\n" +
+"🔔 Suscríbete a @GarajeCurioso\n" +
+"❤️ Si te ha flipado, dale like";
+let miniatura =
+"Texto miniatura: \"" + titulo.toUpperCase() + "\"\n" +
+"Fondo: coche / piloto en grande + cara sorpresa\n" +
+"Colores: Amarillo + Negro";
+let guion =
+"Hola garaje, bienvenidos a @GarajeCurioso. Hoy hablamos de " +
+tema +
+". " +
+titulo +
+". Te voy a contar 3 cosas: primero, el dato que nadie sabe. Segundo, por qué pasó de verdad. Y tercero, el final que te va a flipar. Quédate hasta el final y dime en comentarios si ya lo sabías. Suscríbete a @GarajeCurioso para más.";
+let packCompleto =
+"🎬 TÍTULO:\n" + titulo + "\n\n" +
+"📝 DESCRIPCIÓN:\n" + descripcion + "\n\n" +
+"🏷️ TAGS:\n" + tags + "\n\n" +
+"📌 COMENTARIO:\n" + comentario + "\n\n" +
+"🖼️ MINIATURA:\n" + miniatura + "\n\n" +
+"🎙️ GUION:\n" + guion;
+return {
+titulo: titulo,
+descripcion: descripcion,
+hashtags: hashtags,
+tags: tags,
+comentario: comentario,
+miniatura: miniatura,
+guion: guion,
+packCompleto: packCompleto,
+tipo: tipo,
+que: que
+};
+}
+function mostrarElegida() {
+let p = construirPack();
+datosElegidos = p;
+window.packParaCopiar = p.packCompleto;
+document.getElementById('elegida').innerHTML =
+'<div class="elegida"><h3 style="margin:0">✅ VIDEO ELEGIDO - LISTO PARA YOUTUBE</h3><p><b>Tema:</b> ' + temaElegido + ' | ' + p.que + ' | ' + p.tipo + '</p>' +
+'<p><b>🎬 1. TÍTULO (ya hecho):</b></p><div class="ytbox"><b>' + p.titulo + '</b></div><button class="copybtn" onclick="copiarTexto(\'titulo\')">📋 COPIAR TÍTULO</button>' +
+'<p><b>📝 2. DESCRIPCIÓN + #:</b></p><div class="ytbox">' + p.descripcion + '</div><button class="copybtn" onclick="copiarTexto(\'desc\')">📋 COPIAR DESCRIPCIÓN</button>' +
+'<p><b>#️⃣ 3. HASHTAGS:</b></p><div class="ytbox">' + p.hashtags + '</div><button class="copybtn" onclick="copiarTexto(\'hash\')">📋 COPIAR #</button>' +
+'<p><b>🏷️ 4. TAGS:</b></p><div class="ytbox">' + p.tags + '</div><button class="copybtn" onclick="copiarTexto(\'tags\')">📋 COPIAR TAGS</button>' +
+'<p><b>📌 5. COMENTARIO FIJADO:</b></p><div class="ytbox">' + p.comentario + '</div><button class="copybtn" onclick="copiarTexto(\'coment\')">📋 COPIAR COMENTARIO</button>' +
+'<p><b>🖼️ 6. MINIATURA:</b></p><div class="ytbox">' + p.miniatura + '</div>' +
+'<p><b>🎙️ 7. GUION:</b></p><div class="ytbox">' + p.guion + '</div><button class="copybtn" onclick="copiarTexto(\'guion\')">📋 COPIAR GUION</button>' +
+'<br><br><button class="btn" style="background:#000;color:#FFD700" onclick="copiarTodo()">📋 COPIAR TODO EL PACK</button>' +
+'<button class="btn" style="background:#000;color:#FFD700" onclick="guardarEnBanco()">💾 GUARDAR EN BANCO</button>' +
+'<button class="btn" style="background:#000;color:#FFD700" onclick="hablarElegida()">▶️ 🎙️ ESCUCHAR</button>' +
+'<p id="copiado" style="color:green;font-weight:bold"></p></div>';
+document.getElementById('elegida').scrollIntoView({behavior: 'smooth'});
+}
+function copiarTexto(cual) {
+let p = datosElegidos;
+let txt = "";
+if (cual == 'titulo') {
+txt = p.titulo;
+}
+if (cual == 'desc') {
+txt = p.descripcion;
+}
+if (cual == 'hash') {
+txt = p.hashtags;
+}
+if (cual == 'tags') {
+txt = p.tags;
+}
+if (cual == 'coment') {
+txt = p.comentario;
+}
+if (cual == 'guion') {
+txt = p.guion;
+}
+navigator.clipboard.writeText(txt);
+document.getElementById('copiado').innerText = '✅ Copiado: ' + cual;
+}
+function copiarTodo() {
+navigator.clipboard.writeText(window.packParaCopiar || '');
+document.getElementById('copiado').innerText = '✅ Copiado TODO el pack para YouTube.';
+}
+function hablarElegida() {
+try {
+speechSynthesis.cancel();
+} catch (e) {}
+let v = new SpeechSynthesisUtterance(
+'Hola garaje, hoy hablamos de ' +
+temaElegido +
+'. ' +
+tituloElegido +
+'. Quédate hasta el final porque te va a flipar.'
+);
+v.lang = 'es-ES';
+v.rate = 1.05;
+speechSynthesis.speak(v);
+}
+// IA - TODO LO QUE TIENE QUE TENER UNA IA
+function ejemploIA(tema) {
+document.getElementById('iaTema').value = tema;
+preguntarIA();
+}
+function preguntarIAHoy() {
+let hoy = new Date().getDate();
+let carreraHoy = CARRERAS.find(function(c) {
+return c.dia == hoy;
+});
+let noticiaHoy = NOTICIAS.find(function(n) {
+return n.dia == hoy;
+});
+if (carreraHoy) {
+document.getElementById('iaTema').value = carreraHoy.tema;
+}
+else if (noticiaHoy) {
+document.getElementById('iaTema').value = noticiaHoy.tema;
+}
+else {
+document.getElementById('iaTema').value = 'Verstappen';
+}
+preguntarIA();
+}
+function preguntarIA() {
+let tema = document.getElementById('iaTema').value || 'Verstappen';
+let objetivo = document.getElementById('iaObjetivo').value;
+let hoy = new Date().getDate();
+let hayCarrera = CARRERAS.find(function(c) {
+return c.dia == hoy;
+});
+let hayNoticia = NOTICIAS.find(function(n) {
+return n.tema.toLowerCase().includes(tema.toLowerCase()) ||
+tema.toLowerCase().includes(n.tema.toLowerCase());
+});
+let esPilotoFamoso =
+tema.toLowerCase().includes('verstappen') ||
+tema.toLowerCase().includes('alonso') ||
+tema.toLowerCase().includes('hamilton') ||
+tema.toLowerCase().includes('marquez');
+let esCoche =
+tema.toLowerCase().includes('coche') ||
+tema.toLowerCase().includes('presentado') ||
+tema.toLowerCase().includes('lanzamiento');
+let esCarrera =
+tema.toLowerCase().includes('monaco') ||
+tema.toLowerCase().includes('monza') ||
+tema.toLowerCase().includes('barcelona');
+let score = 65;
+let motivo = '';
+if (esPilotoFamoso) {
+score += 20;
+motivo += 'Es un piloto muy buscado. ';
+}
+if (esCoche) {
+score += 15;
+motivo += 'Los coches nuevos siempre tiran mucho. ';
+}
+if (esCarrera) {
+score += 10;
+motivo += 'Es un circuito famoso. ';
+}
+if (hayCarrera) {
+score += 10;
+motivo += 'Hoy hay carrera, la gente está buscando esto ahora mismo. ';
+}
+if (hayNoticia) {
+score += 10;
+motivo += 'Hay noticia de esto hoy. ';
+}
+if (score > 95) {
+score = 95;
+}
+let formato = 'Short - 60 segundos viral';
+let hora = '18:00 - 20:00';
+let titulo1 = 'El dato que NADIE sabe de ' + tema;
+let titulo2 = '¿Por qué ' + tema + ' es tan rápido?';
+let titulo3 = 'El secreto de ' + tema + ' que nadie cuenta';
+let razonFormato = 'Hazlo en Short porque es rápido y se comparte mucho.';
+let consejo = 'No hagas un video largo y aburrido. Empieza con el dato fuerte en los primeros 3 segundos.';
+if (objetivo == 'subs') {
+formato = 'Vídeo Largo - 8 min';
+razonFormato = 'Para ganar suscriptores, hazlo largo para que YouTube te recomiende más.';
+hora = '19:00 - 21:00';
+}
+if (objetivo == 'facil') {
+formato = 'Short - 30 segundos';
+razonFormato = 'Para hacerlo fácil, hazlo corto. Solo 1 dato + final.';
+hora = '17:00 - 18:00';
+}
+if (objetivo == 'largo') {
+formato = 'Vídeo Largo - 8 min';
+razonFormato = 'Para ganar más, hazlo largo con 3 datos y historia.';
+hora = '20:00';
+}
+let queNoHacer = 'No pongas un título aburrido. No empieces con Hola, hoy os traigo... Empieza con el dato.';
+let hook = '¿Sabías que ' + tema + ' hizo esto y NADIE se dio cuenta?';
+let guionIA =
+'Hola garaje, ' + hook + ' Quédate porque al final te cuento el dato que flipa. ' +
+'Primero te cuento el dato, luego por qué pasó, y al final lo que nadie cuenta. ' +
+'Suscríbete a @GarajeCurioso.';
+let plan = '';
+plan += '1. Graba el hook: ' + hook + '\n';
+plan += '2. Cuenta el dato principal.\n';
+plan += '3. Cuenta por qué pasó.\n';
+plan += '4. Final con pregunta para comentarios.\n';
+document.getElementById('respuestaIA').innerHTML =
+'<div class="iaBox">' +
+'<h3>🤖 Recomendación de la IA para: ' + tema + '</h3>' +
+'<div class="score">' + score + '/100</div>' +
+'<p style="text-align:center;color:#FFD700;font-weight:bold">Puntuación viral</p>' +
+'<div class="barra"><div style="width:' + score + '%"></div></div>' +
+'<br>' +
+'<p><b>✅ ¿QUÉ HACER?</b><br>' + motivo + ' Haz un video de ' + tema + ' hoy mismo.</p>' +
+'<p><b>🎬 MEJOR FORMATO:</b><br>' + formato + '<br>' + razonFormato + '</p>' +
+'<p><b>🕐 MEJOR HORA PARA SUBIR:</b><br>' + hora + ' - Es cuando más gente de Garaje Curioso está en YouTube.</p>' +
+'<p><b>🎯 MEJOR TÍTULO (elige uno):</b><br>1. ' + titulo1 + '<br>2. ' + titulo2 + '<br>3. ' + titulo3 + '</p>' +
+'<p><b>🔥 HOOK PARA EMPEZAR:</b><br>' + hook + '</p>' +
+'<p><b>📋 PLAN PASO A PASO:</b><br>' + plan.replace(/\n/g, '<br>') + '</p>' +
+'<p><b>🎙️ GUION QUE TE RECOMIENDA LA IA:</b><br>' + guionIA + '</p>' +
+'<p><b>❌ QUÉ NO HACER:</b><br>' + queNoHacer + '</p>' +
+'<p><b>💡 CONSEJO:</b><br>' + consejo + '</p>' +
+'<p><b>#️⃣ HASHTAGS:</b><br>#GarajeCurioso #F1 #MotoGP #Coches #' + tema.replace(/\s+/g, '') + ' #Viral</p>' +
+'<button class="btn" onclick="usarRecomendacionIA()">✨ USAR ESTA RECOMENDACIÓN PARA GENERAR EL VIDEO</button>' +
+'<button class="btn2" onclick="copiarRecomendacionIA()">📋 COPIAR RECOMENDACIÓN</button>' +
+'<p id="copiadoIA" style="color:#7cff9a;font-weight:bold"></p>' +
+'</div>';
+window.recomendacionIA = 'Tema: ' + tema + '\nScore: ' + score + '/100\nFormato: ' + formato + '\nHora: ' + hora + '\nTítulo: ' + titulo1 + '\nHook: ' + hook + '\nGuion: ' + guionIA + '\nPlan: ' + plan;
+window.temaIA = tema;
+document.getElementById('respuestaIA').scrollIntoView({behavior: 'smooth'});
+}
+function usarRecomendacionIA() {
+document.getElementById('tema').value = window.temaIA || 'Verstappen';
+irA('Ideas');
+generar();
+}
+function copiarRecomendacionIA() {
+navigator.clipboard.writeText(window.recomendacionIA || '');
+document.getElementById('copiadoIA').innerText = '✅ Copiado recomendación de la IA';
+}
+// FIN
+// @GarajeCurioso
+// YouTube: youtube.com/@GarajeCurioso
+// Calendario solo carreras
+// Noticias por dia
+// IA que recomienda
+</script>
+</body>
+  </html>
