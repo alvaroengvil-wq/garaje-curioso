@@ -3,47 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garaje Curioso - Directora YouTube</title>
+<title>Garaje Curioso - App Completa</title>
 <style>
-body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px;text-align:center}
-h1{color:#facc15;font-size:26px;margin:5px}
-input{width:92%;padding:14px;border-radius:12px;border:none;font-size:16px}
-button{background:#facc15;border:none;padding:12px 16px;border-radius:10px;font-weight:bold;margin:5px;cursor:pointer}
-.btn2{background:#22c55e;color:white}.btn3{background:#ef4444;color:white}.btn4{background:white;color:black}
-.card{background:white;color:#111;border-radius:16px;padding:14px;margin:12px 0;text-align:left}
-.card img{width:100%;border-radius:12px}
-.card video{width:100%;border-radius:12px;margin-top:8px}
-select{padding:10px;border-radius:8px;width:100%;margin-top:8px}
-.aprobado{border:4px solid #22c55e}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial;background:#0b0f1a;color:white;margin:0;padding-bottom:80px}
+header{background:linear-gradient(135deg,#facc15,#f97316);color:#111;padding:22px 16px;text-align:center;border-radius:0 0 26px 26px}
+header h1{font-size:32px;margin:2px;letter-spacing:-1px}
+header p{font-weight:600;opacity:.8;font-size:14px;margin:4px}
+nav{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;background:#0b0f1a;z-index:10}
+nav button{flex:1;padding:12px;border:none;border-radius:99px;background:#1e293b;color:white;font-weight:800;cursor:pointer}
+nav button.act{background:#facc15;color:#111}
+section{display:none;padding:0 16px}
+section.act{display:block}
+.box{background:white;color:#111;border-radius:20px;padding:16px;margin:14px 0}
+.box h3{margin:0 0 8px}
+input,textarea,select{width:100%;padding:14px;border-radius:12px;border:2px solid #e2e8f0;font-size:15px;margin-top:8px;outline:none}
+input:focus,textarea:focus{border-color:#facc15}
+textarea{min-height:90px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#f1f5f9;border:none;padding:9px 12px;border-radius:99px;font-weight:700;cursor:pointer}
+.chip:hover{background:#facc15}
+.btn{width:100%;background:#111;color:white;border:none;padding:16px;border-radius:14px;font-size:17px;font-weight:900;margin-top:12px;cursor:pointer}
+.btn-y{background:#facc15;color:#111}
+.btn-g{background:#22c55e;color:white}
+.card{background:white;color:#111;border-radius:22px;margin:18px 0;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.badge{background:#111;color:#facc15;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:900}
+.guion{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:12px;font-size:14px;line-height:1.6;color:#334155;margin-top:10px}
+.fila{display:flex;gap:8px;margin-top:12px}
+.fila button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+.btn-voz{background:#111;color:white}.btn-ok{background:#22c55e;color:white}.btn-no{background:#fee2e2;color:#dc2626;flex:0 0 50px}
+.btn-copy{background:#e0e7ff;color:#3730a3;width:100%;padding:12px;border:none;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer}
+.mini{display:flex;gap:8px;margin:10px 0}
+.mini span{flex:1;background:#fef9c3;text-align:center;padding:8px;border-radius:10px;font-size:12px;font-weight:700;color:#854d0e}
+.thumb{position:relative;border-radius:16px;overflow:hidden;margin-top:12px}
+.thumb img{width:100%;height:180px;object-fit:cover}
+.thumb div{position:absolute;bottom:10px;left:10px;right:10px;background:#facc15;color:#111;font-weight:900;padding:10px;border-radius:10px;text-align:center;font-size:18px}
+.prog{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px;margin:10px 0}
+.check label{display:block;background:#f8fafc;border-radius:12px;padding:12px;margin:8px 0;color:#111;font-weight:600}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1e293b;border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:22px;color:#facc15;display:block}
+.stat span{font-size:12px;color:#94a3b8}
+.aprobado{outline:5px solid #22c55e}
+small{color:#64748b}
+.kpi{color:#facc15}
 </style>
 </head>
 <body>
-<h1>🚗 GARAJE CURIOSO</h1>
-<p>Tu directora para YouTube - Ella lo hace TODO</p>
-<input id="coche" placeholder="Escribe un coche: Seat Ibiza, Golf GTI...">
-<br><button onclick="generar()">✨ DAME 10 IDEAS</button>
+<header><div style="font-size:50px">🚗💨</div><h1>GARAJE CURIOSO</h1><p>Tu App Completa para YouTube • Ideas + Guion + Voz + Miniatura + Calendario</p></header>
+<nav>
+<button id="b1" class="act" onclick="ver('inicio')">🏠 Inicio</button>
+<button id="b2" onclick="ver('ideas')">💡 Ideas</button>
+<button id="b3" onclick="ver('cal')">📅 Calendario</button>
+<button id="b4" onclick="ver('banco')">🏦 Banco</button>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="act">
+<div class="statgrid">
+<div class="stat"><b>10</b><span>IDEAS POR COCHE</span></div>
+<div class="stat"><b>60s</b><span>GUION LISTO</span></div>
+<div class="stat"><b>🔊</b><span>VOZ IA</span></div>
+<div class="stat"><b>🖼️</b><span>MINIATURAS</span></div>
+</div>
+<div class="box">
+<h3>🔍 ¿De qué coche hablamos hoy?</h3>
+<input id="coche" placeholder="Ej: Seat Ibiza, Golf GTI, BMW M3...">
+<div class="chips">
+<button class="chip" onclick="poner('Seat Ibiza')">Seat Ibiza</button>
+<button class="chip" onclick="poner('Golf GTI')">Golf GTI</button>
+<button class="chip" onclick="poner('BMW M3')">BMW M3</button>
+<button class="chip" onclick="poner('Tesla Model 3')">Tesla</button>
+<button class="chip" onclick="poner('Ferrari')">Ferrari</button>
+<button class="chip" onclick="poner('Audi RS3')">Audi RS3</button>
+<button class="chip" onclick="poner('Lamborghini')">Lambo</button>
+<button class="chip" onclick="poner('Toyota Supra')">Supra</button>
+</div>
+<label style="display:block;margin-top:14px;font-weight:800;font-size:13px">TIPO DE VÍDEO</label>
+<select id="tipo"><option>Short - 60 segundos viral</option><option>Video largo - 8 minutos</option><option>Video curiosidad - 3 minutos</option><option>Comparativa</option><option>Historia del coche</option></select>
+<label style="display:block;margin-top:10px;font-weight:800;font-size:13px">ESTILO</label>
+<select id="estilo"><option>Divertido y rápido</option><option>Serio y con datos</option><option>Locura / exagerado</option><option>Para niños / familia</option></select>
+<button class="btn btn-y" onclick="generar()">✨ DAME 10 IDEAS COMPLETAS</button>
+<button class="btn" onclick="ver('ideas')">👉 VER MIS IDEAS</button>
+</div>
+<div class="box">
+<h3>✅ CHECKLIST ANTES DE SUBIR</h3>
+<div class="check">
+<label><input type="checkbox"> Título con gancho y palabra clave</label>
+<label><input type="checkbox"> Miniatura llamativa hecha</label>
+<label><input type="checkbox"> Guion leído en voz alta</label>
+<label><input type="checkbox"> Vídeo grabado / montado</label>
+<label><input type="checkbox"> Descripción + hashtags puestos</label>
+<label><input type="checkbox"> Subido a YouTube Studio</label>
+</div>
+</div>
+<div class="box">
+<h3>🎯 RETO DE LA SEMANA</h3>
+<p>Sube <b>3 vídeos</b> esta semana. 1 Short al día = el canal crece más rápido.</p>
+<p><b>Horarios que mejor funcionan:</b><br>• Lunes a Viernes: 18:00 y 21:00<br>• Sábado y Domingo: 12:00 y 18:00</p>
+<button class="btn btn-g" onclick="alert('¡Vamos! Tu reto empieza hoy. Genera tu primera idea arriba.')">🚀 EMPEZAR RETO</button>
+</div>
+<div class="box">
+<h3>📝 GENERADOR DE TÍTULO VIRAL</h3>
+<input id="tituloBase" placeholder="Escribe un tema: el Seat Ibiza...">
+<button class="btn" onclick="titulos()">Generar 5 títulos</button>
+<div id="titulosOut"></div>
+</div>
+<div class="box">
+<h3>#️⃣ GENERADOR DE HASHTAGS</h3>
+<input id="hashCoche" placeholder="Coche: Golf GTI">
+<button class="btn" onclick="hashtags()">Generar hashtags</button>
+<div id="hashOut" class="guion">Aquí saldrán tus hashtags para copiar en YouTube.</div>
+<button class="btn-copy" onclick="copiarTexto('hashOut')">📋 Copiar hashtags</button>
+</div>
+<div class="box">
+<h3>📄 GENERADOR DE DESCRIPCIÓN PARA YOUTUBE</h3>
+<input id="descCoche" placeholder="Coche del vídeo">
+<button class="btn" onclick="descripcion()">Generar descripción</button>
+<textarea id="descOut">Aquí saldrá tu descripción completa para pegar en YouTube.</textarea>
+<button class="btn-copy" onclick="copiarTexto('descOut')">📋 Copiar descripción</button>
+</div>
+</section>
+
+<!-- IDEAS -->
+<section id="ideas">
+<div class="box"><h3>💡 Tus 10 ideas completas</h3><p>Genera desde Inicio. Aquí salen con guion, voz, miniatura, título y descripción.</p><button class="btn btn-y" onclick="ver('inicio')">+ Generar nuevas ideas</button></div>
 <div id="lista"></div>
-<h2>📅 PROGRAMADOS</h2>
-<div id="programados"><p>Todavia no has aprobado ninguno.</p></div>
+</section>
+
+<!-- CALENDARIO -->
+<section id="cal">
+<div class="box"><h3>📅 Calendario de publicación</h3><p>Aprobados y programados. <b>Total aprobados: <span id="totalAprob" class="kpi">0</span></b></p></div>
+<div id="programados"><p style="color:#94a3b8">Todavía no has aprobado ninguno.</p></div>
+<div class="box"><h3>🗓️ Plan semanal automático</h3><p><b>Lunes:</b> Curiosidad<br><b>Martes:</b> Comparativa<br><b>Miércoles:</b> Historia<br><b>Jueves:</b> Sonido / Prueba<br><b>Viernes:</b> ¿Vale la pena?<br><b>Sábado:</b> Top 5<br><b>Domingo:</b> Preguntas de seguidores</p><button class="btn btn-g" onclick="planSemana()">📅 Crear plan de 7 días</button><div id="planOut"></div></div>
+<div class="box"><h3>💬 Respuestas rápidas para comentarios</h3><p class="guion">🔥 ¡Gracias! ¿Qué coche quieres que haga el próximo?<br><br>😱 El dato 3 es una locura, ¿verdad?<br><br>❤️ Suscríbete para no perderte el próximo coche.<br><br>🚗 Dime tu coche favorito en comentarios.</p></div>
+</section>
+
+<!-- BANCO -->
+<section id="banco">
+<div class="box"><h3>🏦 Banco de ideas que siempre funcionan</h3><p>Toca una para usarla:</p>
+<div id="bancoLista"></div></div>
+<div class="box"><h3>🎬 Guion base para cualquier vídeo (cópialo)</h3><textarea id="guionBase">HOOK (0-3 seg): Esto del [COCHE] no te lo esperas...
+INTRO: Hola familia de Garaje Curioso, soy Álvaro.
+DATO 1: ...
+DATO 2: ...
+DATO 3 (el más loco): ...
+FINAL: Dale like, suscríbete y dime en comentarios qué coche hago mañana.
+</textarea><button class="btn-copy" onclick="copiarTexto('guionBase')">📋 Copiar guion base</button></div>
+<div class="box"><h3>🖼️ Ideas de miniaturas que funcionan</h3><p>• Cara de sorprendido + coche grande<br>• Flecha roja + texto AMARILLO gigante<br>• VS en medio: coche VS coche<br>• Palabra: ¡LOCO! / ¡NO LO CREO! / ¡MIRA ESTO!<br>• Fondo de color llamativo: amarillo, rojo, azul</p></div>
+<div class="box"><h3>⚙️ Ajustes del canal</h3><input id="nombreCanal" placeholder="Nombre de tu canal: Garaje Curioso" value="Garaje Curioso"><input id="linkYT" placeholder="Link de tu YouTube"><button class="btn btn-g" onclick="alert('Guardado! Tu canal es: '+document.getElementById('nombreCanal').value)">💾 Guardar canal</button><p><small>Tu web es: alvaroengvil-wq.github.io/garaje-curioso</small></p></div>
+</section>
+
 <script>
-let aprobados=[];
+let aprobados=[];let guiones=[];let titulosGuardados=[];
+function ver(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('act'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));
+document.getElementById(id).classList.add('act');
+if(id=='inicio')document.getElementById('b1').classList.add('act');
+if(id=='ideas')document.getElementById('b2').classList.add('act');
+if(id=='cal')document.getElementById('b3').classList.add('act');
+if(id=='banco')document.getElementById('b4').classList.add('act');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function poner(v){document.getElementById('coche').value=v;generar();}
 function generar(){
 let c=document.getElementById('coche').value.trim()||"ese coche";
+let tipo=document.getElementById('tipo').value;
+let estilo=document.getElementById('estilo').value;
 let ideas=[
-`5 curiosidades que NADIE sabe del ${c}`,
-`El ${c} VS su rival: ¿Quien gana?`,
-`La historia del ${c} en 60 segundos`,
-`El sonido del ${c} te va a dejar loco`,
-`¿Por que todo el mundo quiere un ${c}?`,
-`El ${c} mas rapido y caro del mundo`,
-`3 errores que la gente comete con el ${c}`,
-`¿Vale la pena comprar un ${c} en 2026?`,
-`El ${c} por dentro: secretos ocultos`,
-`Si el ${c} hablara, esto te diria`
+"5 curiosidades que NADIE sabe del "+c,
+"El "+c+" VS su rival: ¿Quién gana?",
+"La historia del "+c+" en 60 segundos",
+"El sonido del "+c+" te va a dejar loco",
+"¿Por qué todo el mundo quiere un "+c+"?",
+"El "+c+" más rápido y caro del mundo",
+"3 errores que la gente comete con el "+c,
+"¿Vale la pena comprar un "+c+" en 2026?",
+"El "+c+" por dentro: secretos ocultos",
+"Si el "+c+" hablara, esto te diría"
 ];
-let html="";
-ideas.forEach((t,i)=>{
-let foto="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80";
+let fotos=[
+"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
+"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80",
+"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=80",
+"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=80",
+"https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=80",
+"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80",
+"https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=80",
+"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900&q=80",
+"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=900&q=80",
+"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=900&q=80"
+];
 let video="https://cdn.coverr.co/videos/coverr-driving-a-car-on-a-road-1584/1080p.mp4";
-let guion=`Hola familia de Garaje Curioso. Hoy hablamos del ${c}. ${t}. ¿Sabias que este coche tiene una historia increible? Quedate hasta el final porque el dato numero 3 te va a flipar. Dale like y suscribete.`;
-html+=`<div class="card" id="card${i}"><img src="${foto}"><h3>${i+1}. ${t}</h3><p><b>Guion con voz IA:</b> ${guion}</p><video controls poster="${foto}"><source src="${video}" type="video/mp4"></video><p>🎬 Video: Fotos + trozo de video real + voz</p><button onclick="hablar('${guion.replace(/'/g,"")}')">🔊 ESCUCHAR VOZ IA</button><button class="btn2" onclick="aprobar(${i},'${t}')">
+let html="";guiones=[];
+ideas.forEach((t,i)=>{
+let foto=fotos[i];
+let guion="HOOK: Esto del "+c+" no te lo esperas. INTRO: Hola familia de Garaje Curioso. Hoy hablamos del "+c+". Estilo: "+estilo+". Tipo: "+tipo+". DATO 1: "+t+". DATO 2: Es más rápido de lo que crees. DATO 3: El dato número 3 te va a flipar. FINAL: Dale like, suscríbete y dime en comentarios qué coche hago mañana.";
+guiones.push(guion);
+let miniText=["¡NADIE LO SABE!","¿QUIÉN GANA?","HISTORIA LOCA","¡ESCUCHA ESTO!","¡TODO EL MUNDO LO QUIERE!","¡EL MÁS CARO!","¡NO HAGAS ESTO!","¿VALE LA PENA?","SECRETOS OCULTOS","¡SI HABLARA...!"][i];
+html+='<div class="card" id="card'+i+'"><img src="'+foto+'"><div class="card-body"><span class="badge">💡 IDEA '+(i+1)+' • '+tipo+'</span><h3>'+t+'</h3><div class="mini"><span>⏱️ 60 seg</span><span>🔥 Viral</span><span>🎯 '+estilo+'</span></div><div class="guion"><b>🎙️ GUION COMPLETO:</b><br>'+guion+'</div><div class="thumb"><img src="'+foto+'"><div>'+miniText+'</div></div><p><small>👆 Así sería tu miniatura. Texto amarillo + foto llamativa.</small></p><video controls playsinline poster="'+foto+'"><source src="'+video+'" type="video/mp4"></video><div class="fila"><button class="btn-voz" onclick="hablar('+i+')">🔊 Voz IA</button><button class="btn-ok" onclick="aprobar('+i+')">✅ Aprobar</button><button class="btn-no" onclick="denegar('+i+')">❌</button></div><button class="btn-copy" onclick="copiar('+i+')">📋 Copiar guion</button><button class="btn-copy" onclick="copiarTitulo('+i+')">📋 Copiar título</button><select id="cuando'+i+'"><option>Hoy a las 18:00</option><option>Hoy a las 21:00</option><option>Mañana a las 12:00</option><option>Mañana a las 18:00</option><option>Uno al día - 12:00</option><option>Lunes 18:00</option><option>Viernes 21:00</option></select></div></div>';
+});
+document.getElementById('lista').innerHTML=html;
+ver('ideas');
+}
+function hablar(i){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(guiones[i]);u.lang='es-ES';u.rate=1;speechSynthesis.speak(u);}
+function copiar(i){navigator.clipboard.writeText(guiones[i]);alert("Guion copiado!");}
+function copiarTitulo(i){let t=document.querySelector('#card'+i+' h3').innerText;navigator.clipboard.writeText(t);alert("Título copiado: "+t);}
+function copiarTexto(id){let el=document.getElementById(id);let txt=el.value||el.innerText;navigator.clipboard.writeText(txt);alert("Copiado!");}
+function aprobar(i){
+document.getElementById('card'+i).classList.add('aprobado');
+let cuando=document.getElementById('cuando'+i).value;
+let titulo=document.querySelector('#card'+i+' h3').innerText;
+aprobados.push(titulo+" - "+cuando);
+document.getElementById('totalAprob').innerText=aprobados.length;
+document.getElementById('programados').innerHTML=aprobados.map(a=>'<div class="prog">✅ <b>'+a+'</b><br><br><button style="background:#facc15;border:none;padding:12px;border-radius:10px;width:100%;font-weight:900;cursor:pointer" onclick="alert(\'Listo para subir a YouTube\')">📤 SUBIR A YOUTUBE</button></div>').join('');
+alert("Aprobado! Programado para: "+cuando);
+}
+function denegar(i){document.getElementById('card'+i).style.display='none';}
+function titulos(){
+let b=document.getElementById('tituloBase').value||"este coche";
+let arr=["¡NO TE CREERÁS lo que hace "+b+"!","5 cosas que NADIE sabe de "+b,"¿Vale la pena "+b+" en 2026?","El "+b+" que dejó a todos en SHOCK","¡MIRA esto de "+b+" antes de comprarlo!"];
+document.getElementById('titulosOut').innerHTML=arr.map(t=>'<div class="guion">🔥 '+t+' <button onclick="navigator.clipboard.writeText(\''+t.replace(/'/g,'')+'\');alert(\'Copiado\')">📋</button></div>').join('');
+}
+function hashtags(){
+let c=document.getElementById('hashCoche').value||"coches";
+document.getElementById('hashOut').innerText="#GarajeCurioso #"+c.replace(/ /g,'')+" #coches #carros #viral #shorts #fyp #cochesdeportivos #curiosidades #youtube";
+}
+function descripcion(){
+let c=document.getElementById('descCoche').value||"este coche";
+document.getElementById('descOut').value="🚗 GARAJE CURIOSO\n\nHoy hablamos del "+c+". Te cuento 5 curiosidades que nadie sabe.\n\n🔔 SUSCRÍBETE para más coches cada semana.\n👍 Dale LIKE si te ha flipado el dato 3.\n💬 Dime en comentarios qué coche hago mañana.\n\n#GarajeCurioso #"+c.replace(/ /g,'')+" #coches\n\nSígueme para más vídeos de coches.";
+}
+function planSemana(){
+let c=document.getElementById('coche').value||"tu coche favorito";
+document.getElementById('planOut').innerHTML='<div class="guion">Lunes: 5 curiosidades del '+c+'<br>Martes: '+c+' VS rival<br>Miércoles: Historia del '+c+'<br>Jueves: Sonido del '+c+'<br>Viernes: ¿Vale la pena '+c+'?<br>Sábado: Top 5 coches<br>Domingo: Preguntas de seguidores<br><br>✅ Plan creado. Genera cada idea arriba.</div>';
+}
+let banco=["El coche más feo que es una joya","Coches que parecen caros y son baratos","El coche de tus sueños por menos de 5000€","Coches que NO debes comprar","El coche más rápido por menos de 10000€","¿Qué coche comprar con tu primer sueldo?","Coches de famosos: ¿qué llevan?","El coche que nadie quiere pero es buenísimo"];
+document.getElementById('bancoLista').innerHTML=banco.map(b=>'<button class="btn-copy" onclick="poner(\''+b+'\')">💡 '+b+'</button>').join('');
+</script>
+</body>
+  </html>
